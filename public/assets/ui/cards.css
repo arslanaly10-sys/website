@@ -28,12 +28,12 @@
 @media (max-width: 639px) { .card { --c-r: 18px; --c-pad: 20px; } }
 
 .card > h3, .card__title {
-  margin: 0; font-family: var(--font-text); font-size: 18px; line-height: 26px; font-weight: 560;
+  margin: 0; font-family: var(--font-text); font-size: 18px; line-height: 1.45; font-weight: 560;
   letter-spacing: -0.012em; color: var(--ink); text-wrap: balance;
 }
 /* the two lines under a title: 16px in the ink (a touch softer than the title), never small grey text */
 .card > p, .card__text {
-  margin: 8px 0 0; font-size: 16px; line-height: 24px; color: var(--c-text);
+  margin: 8px 0 0; font-size: 16px; line-height: 1.5; color: var(--c-text);
   max-width: 46ch; text-wrap: pretty;
 }
 /* two muted lines keep one height in a row so the panels line up; only where cards sit side by side
@@ -41,7 +41,7 @@
 @media (min-width: 1024px) { .card--row > p { min-height: 2lh; } }
 .card__link {
   display: inline-flex; align-items: center; gap: 6px; margin-top: 16px; width: max-content;
-  font-size: 15px; font-weight: 500; line-height: 22px; color: var(--ink); text-decoration: none;
+  font-size: 15px; font-weight: 500; line-height: 1.47; color: var(--ink); text-decoration: none;
 }
 .card__link svg { width: 14px; height: 14px; transition: transform 200ms cubic-bezier(.2,.7,.2,1); }
 .card__link:hover svg { transform: translateX(2px); }
@@ -222,7 +222,7 @@
   .card--split > .panel { margin: 28px calc(var(--c-gap) - var(--c-pad)) calc(var(--c-gap) - var(--c-pad)); min-height: 360px; }
 }
 .card__points { display: grid; gap: 0; margin: 24px 0 0; padding: 0; list-style: none; }
-.card__points li { display: flex; gap: 12px; padding: 12px 0; border-top: 1px solid var(--c-border); font-size: 16px; line-height: 24px; color: var(--c-text); }
+.card__points li { display: flex; gap: 12px; padding: 12px 0; border-top: 1px solid var(--c-border); font-size: 16px; line-height: 1.5; color: var(--c-text); }
 .card__points li b { color: var(--ink); font-weight: 500; }
 .card__points svg { width: 18px; height: 18px; margin-top: 3px; flex: none; color: var(--ink); }
 
@@ -241,7 +241,7 @@
   padding: 0.04em 0.06em 0.08em 0; color: var(--ink); white-space: nowrap;
 }
 .stat__unit { font-size: 0.32em; letter-spacing: -0.01em; color: var(--muted); font-weight: 500; margin-left: 0.2em; }
-.stat__label { font-size: 16px; line-height: 24px; color: var(--c-text); }
+.stat__label { font-size: 16px; line-height: 1.5; color: var(--c-text); }
 .stat__label b { color: var(--ink); font-weight: 500; }
 
 /* testimonial: the quote and who said it, beside one result told as a number and two bars */
@@ -249,13 +249,13 @@
 .person { display: flex; align-items: center; gap: 12px; margin-top: 28px; }
 .person__logo { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 10px; color: var(--ink); background: color-mix(in oklab, var(--ink) 5%, var(--card)); box-shadow: inset 0 0 0 1px var(--c-border); }
 .person__logo svg { width: 22px; height: 22px; }
-.person__name { display: block; font-size: 16px; line-height: 24px; font-weight: 500; color: var(--ink); }
-.person__role { display: block; font-size: 16px; line-height: 24px; color: var(--c-text); }
+.person__name { display: block; font-size: 16px; line-height: 1.5; font-weight: 500; color: var(--ink); }
+.person__role { display: block; font-size: 16px; line-height: 1.5; color: var(--c-text); }
 .result { display: flex; flex-direction: column; justify-content: space-between; gap: 32px; padding-left: 40px; border-left: 1px solid var(--c-border); }
 .result__fig { font: 600 clamp(64px, 3.4vw + 24px, 88px)/0.95 var(--font-display, var(--font-text)); letter-spacing: -0.05em; color: var(--ink); }
-.result__cap { margin: 12px 0 0; max-width: 28ch; font-size: 16px; line-height: 24px; color: var(--c-text); }
+.result__cap { margin: 12px 0 0; max-width: 28ch; font-size: 16px; line-height: 1.5; color: var(--c-text); }
 .result__bars { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
-.result__bars li { display: grid; grid-template-columns: 124px minmax(0, 1fr) auto; align-items: center; gap: 12px; font-size: 16px; line-height: 24px; color: var(--c-text); }
+.result__bars li { display: grid; grid-template-columns: 124px minmax(0, 1fr) auto; align-items: center; gap: 12px; font-size: 16px; line-height: 1.5; color: var(--c-text); }
 .result__bars i { display: block; height: 8px; width: var(--w); border-radius: 4px; background: color-mix(in oklab, var(--ink) 16%, var(--card)); }
 .result__bars li:last-child i { background: var(--accent); }
 .result__bars b { font-weight: 500; color: var(--ink); font-variant-numeric: tabular-nums; }
@@ -264,17 +264,17 @@
 /* pricing */
 .plan { gap: 0; }
 /* every plan's name row is the badge's height, so prices, buttons and lists sit level across the row */
-.plan__name { height: 24px; font-size: 16px; line-height: 24px; font-weight: 500; color: var(--ink); display: flex; align-items: center; gap: 8px; }
+.plan__name { height: 24px; font-size: 16px; line-height: 1.5; font-weight: 500; color: var(--ink); display: flex; align-items: center; gap: 8px; }
 .plan__price { display: flex; align-items: baseline; gap: 6px; margin-top: 20px; font: 600 44px/1 var(--font-display, var(--font-text)); letter-spacing: -0.04em; }
 .plan__price small { font: 400 14px/20px var(--font-text); letter-spacing: 0; color: var(--muted); }
-.plan__for { margin-top: 12px; font-size: 16px; line-height: 24px; color: var(--c-text); min-height: 2lh; }
+.plan__for { margin-top: 12px; font-size: 16px; line-height: 1.5; color: var(--c-text); min-height: 2lh; }
 .plan__btn {
   display: inline-flex; align-items: center; justify-content: center; height: 40px; margin-top: 24px; border-radius: 10px;
   font: 500 14px/1 var(--font-text); text-decoration: none; color: var(--ink);
   box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ink) 16%, transparent);
 }
 .plan__btn--primary { background: var(--ink); color: var(--card); box-shadow: inset 0 1px 0 color-mix(in oklab, var(--card) 18%, transparent); }
-.plan__list { display: grid; gap: 10px; margin: 24px 0 0; padding: 20px 0 0; list-style: none; border-top: 1px solid var(--c-border); font-size: 16px; line-height: 24px; color: var(--c-text); }
+.plan__list { display: grid; gap: 10px; margin: 24px 0 0; padding: 20px 0 0; list-style: none; border-top: 1px solid var(--c-border); font-size: 16px; line-height: 1.5; color: var(--c-text); }
 .plan__list li { display: flex; gap: 10px; }
 .plan__list li::before {
   content: ""; flex: none; width: 16px; height: 16px; margin-top: 4px; background: var(--ink); opacity: 0.85;

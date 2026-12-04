@@ -433,17 +433,17 @@ main > :is(.hero, .section--hero) {
   transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease), border-color var(--dur) var(--ease), text-decoration-color var(--dur) var(--ease);
 }
 .btn--primary { background: var(--action); color: var(--action-ink); }
-.btn--primary:hover { background: color-mix(in oklab, var(--action) 86%, var(--ink)); }
+@media (hover: hover) { .btn--primary:hover { background: color-mix(in oklab, var(--action) 86%, var(--ink)); } }
 /* an inverted primary (the action is the ground's ink: a brand band, a lit ground): its hover steps toward the ground, as the filled one steps toward the ink */
-.ground-brand .btn--primary:hover { background: color-mix(in oklab, var(--action) 88%, var(--bg)); }
+@media (hover: hover) { .ground-brand .btn--primary:hover { background: color-mix(in oklab, var(--action) 88%, var(--bg)); } }
 /* the ground's own colour with a clear border: never grey on grey, readable on an effect too */
 .btn--secondary { background: var(--bg); color: var(--ink); border-color: var(--line-strong); }
-.btn--secondary:hover { background: color-mix(in oklab, var(--bg) 94%, var(--ink)); border-color: color-mix(in oklab, var(--ink) 35%, transparent); }
+@media (hover: hover) { .btn--secondary:hover { background: color-mix(in oklab, var(--bg) 94%, var(--ink)); border-color: color-mix(in oklab, var(--ink) 35%, transparent); } }
 .btn--sm { height: var(--btn-h-sm); padding: 0 var(--s-4); font-size: var(--t-small); }
 html[data-buttons="pill"] { --r-btn: 999px; }
 html[data-buttons="block"] { --r-btn: 2px; --btn-h: 48px; }
 html:is([data-buttons="pill"], [data-buttons="tonal"]) .btn--secondary { background: color-mix(in oklab, var(--ink) 8%, var(--bg)); border-color: transparent; }
-html:is([data-buttons="pill"], [data-buttons="tonal"]) .btn--secondary:hover { background: color-mix(in oklab, var(--ink) 14%, var(--bg)); border-color: transparent; }
+@media (hover: hover) { html:is([data-buttons="pill"], [data-buttons="tonal"]) .btn--secondary:hover { background: color-mix(in oklab, var(--ink) 14%, var(--bg)); border-color: transparent; } }
 /* arrow and block: the secondary is a text link at the button's height (no box: one button look) */
 html:is([data-buttons="arrow"], [data-buttons="block"]) .btn--secondary {
   background: none; border-color: transparent; padding-inline: var(--s-2);
@@ -1050,7 +1050,7 @@ footer.closing.g2 > .wrap { grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); }
   .footer ul:has(> li > a) > li:not(:has(> a)) { display: flex; align-items: center; min-height: 44px; }
   :is(.footer ul, .footer__legal, .footer__nav) a:not(.btn) { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
   /* a block, not a flex row: "Credits" stays on the line after the sources instead of wrapping alone */
-  .credits > summary { display: block; min-height: 44px; padding-block: 12px; line-height: 20px; }
+  .credits > summary { display: block; min-height: 44px; padding-block: 12px; line-height: 1.43; }
   .socials a, .footer__legal .socials a { width: 44px; height: 44px; }
 }
 

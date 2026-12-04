@@ -23,3 +23,7 @@ examples free of figures. Review interface changes with the interfaces.dev skill
 UI icons come from Phosphor (`@phosphor-icons/react`, `/ssr` in server components), Regular weight unless a control needs
 Bold at 12px, `currentColor`, `aria-hidden` beside a text label. Never mix in another UI icon set. Tool and product logos
 stay real logo files (`public/assets/icons`), and the kit's animated `Arrow` stays.
+
+Design research for new sections or app screens: the `refero-design` skill with the Refero MCP server (`.mcp.json`, needs
+the owner's Refero Pro sign-in). Study references for patterns only; never copy another product's screens, copy or brand.
+The house rules above (the kit, the Cobalt palette, Phosphor icons) still decide the build.

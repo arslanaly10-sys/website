@@ -82,6 +82,8 @@ html, body { overflow-x: clip; }
 /* the figures that give a short section its visual (the About rules): tablet and desktop only,
    where those sections would otherwise sit mostly empty; on a phone the section already fills its screen */
 @media (max-width: 639px) { .nv-figure--wide { display: none; } }
+/* interface review: a control that takes focus scrolls clear of the fixed header (WCAG 2.4.11) */
+main :is(a[href], button, summary, input, select, textarea) { scroll-margin-top: calc(var(--nav) + var(--s-4)); }
 /* the home hero's visual: a sample of the audit summary, a white sheet on the stone ground (built, not a photograph) */
 .nv-hero-doc { display: grid; place-items: center; padding: var(--s-7); }
 .nv-doc { width: min(100%, 480px); background: var(--bg); color: var(--ink); border-radius: var(--r-md); padding: var(--s-6); border: 1px solid transparent;

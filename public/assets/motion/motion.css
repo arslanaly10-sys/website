@@ -38,12 +38,15 @@ html:not([data-motion="off"]) .btn {
               transform var(--m-press) var(--m-ease);
 }
 /* the tone moves toward the ground: a black button greys a little on white, a white one on black */
+/* hover only on hover-capable pointers: on touch a tap would latch it (interface review) */
+@media (hover: hover) {
 html:not([data-motion="off"]) .btn--primary:hover { background: color-mix(in oklab, var(--action) 84%, var(--bg)); }
 html:not([data-motion="off"]) .btn--secondary:hover {
   background: color-mix(in oklab, var(--bg) 92%, var(--ink));
   border-color: color-mix(in oklab, var(--ink) 32%, transparent);
 }
 html:not([data-motion="off"]) .btn:hover { transition-duration: var(--m-in), var(--m-in), var(--m-in), var(--m-in), var(--m-press); }
+}
 html:not([data-motion="off"]) .btn:active { transform: translateY(1px) scale(.985); }
 /* the step: a button rises 1px on hover (2px on the large size) and presses 1px down with a 1.5% shrink on
    click; pointer only. The text-link secondary (arrow and block looks) keeps its underline and does not step.

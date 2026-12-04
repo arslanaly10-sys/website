@@ -3,6 +3,11 @@ import { NextResponse } from "next/server";
 const clean = (v: unknown, max = 2000) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 
 export async function POST(req: Request) {
+  // A plain form post (JavaScript off) gets a page, not JSON: a 303 to /request with the outcome.
+  // system.js sends Accept: application/json and keeps the JSON answers below.
+  const page = !(req.headers.get("accept") ?? "").includes("application/json");
+  const answer = (status: "sent" | "fields" | "failed", json: Record<string, unknown>, code = 200) =>
+    page ? NextResponse.redirect(new URL(`/request?status=${status}`, req.url), 303) : NextResponse.json(json, { status: code });
   let body: Record<string, unknown>;
   try {
     // The site's form posts FormData (system.js); JSON is accepted too, for other clients.
@@ -11,10 +16,10 @@ export async function POST(req: Request) {
       ? await req.json()
       : Object.fromEntries((await req.formData()).entries());
   } catch {
-    return NextResponse.json({ error: "Invalid request." }, { status: 400 });
+    return answer("fields", { error: "Invalid request" }, 400);
   }
   // Honeypot field: real visitors never fill it.
-  if (clean(body.website)) return NextResponse.json({ ok: true });
+  if (clean(body.website)) return answer("sent", { ok: true });
 
   const lead = {
     name: clean(body.name, 200),
@@ -27,7 +32,7 @@ export async function POST(req: Request) {
     source: "northvane-website",
   };
   if (!lead.name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(lead.email)) {
-    return NextResponse.json({ error: "Please add your name and a valid work email." }, { status: 400 });
+    return answer("fields", { error: "Add your name and a valid work email" }, 400);
   }
 
   const hook = process.env.CONTACT_WEBHOOK_URL;
@@ -39,11 +44,11 @@ export async function POST(req: Request) {
     }).catch(() => null);
     if (!res || !res.ok) {
       console.error("Contact webhook failed", res?.status);
-      return NextResponse.json({ error: "We couldn't send your request. Please email us instead." }, { status: 502 });
+      return answer("failed", { error: "The request did not reach the team. Wait a minute and send it again" }, 502);
     }
   } else {
     // No webhook configured yet: the lead is recorded in the Vercel runtime logs.
     console.log("New contact request", JSON.stringify(lead));
   }
-  return NextResponse.json({ ok: true });
+  return answer("sent", { ok: true });
 }

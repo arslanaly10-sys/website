@@ -94,7 +94,7 @@ export default function Home() {
                         <a className="link" href={`/${p.slug}`}>{p.label}</a>
                         <small>{lines[i]}</small>
                       </span>
-                      <span className="rows__value">{["30-day sprint", "2-week audit", "2 to 3 week sprint"][i]}</span>
+                      <span className="rows__value">{["30-day sprint", "2-week audit", "2–3 week sprint"][i]}</span>
                     </li>
                   ))}
                 </ul>
@@ -127,7 +127,7 @@ export default function Home() {
               </div>
               <ul className="rows">
                 <li><span className="rows__name">Audit<small>A 30-minute call, then a written list of the three changes worth making first</small></span><span className="rows__value">Free</span></li>
-                <li><span className="rows__name">Sprint<small>A fixed-price first step: a pipeline sprint, an AI audit or a discovery sprint</small></span><span className="rows__value">2 to 4 weeks</span></li>
+                <li><span className="rows__name">Sprint<small>A fixed-price first step: a pipeline sprint, an AI audit or a discovery sprint</small></span><span className="rows__value">2–4 weeks</span></li>
                 <li><span className="rows__name">Build<small>Work happens in your HubSpot, your automation accounts and your cloud, with a demo every two weeks</small></span><span className="rows__value">Your accounts</span></li>
                 <li><span className="rows__name">Run<small>A monthly retainer or a dedicated team, reported against the number agreed in the sprint</small></span><span className="rows__value">Monthly</span></li>
               </ul>
