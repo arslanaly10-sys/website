@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ActionBar, Arrow, Closing, MAIN_ACTION, Nav } from "@/components/Kit";
+import { Format, Hub } from "@lucasmarkes/hairline/react";
 
 export const metadata: Metadata = {
   title: "About",
@@ -42,6 +43,7 @@ export default function About() {
                 <h2 id="principles-h">Four working rules</h2>
                 <p>They shape every engagement, from a 30-day pipeline sprint to a year-long product build.</p>
               </div>
+              <Format className="nv-figure nv-figure--wide" label="A file of crooked lines; the pointer runs a formatter down it and each line snaps square" intensity={0.6} play />
             </div>
             <ul className="rows span-6 start-7">
               <li><span className="rows__name">The people who scope it do the work<small>The senior people on the audit call are the people on your project.</small></span></li>
@@ -59,6 +61,7 @@ export default function About() {
                 <h2 id="one-team-h">Why the three practices sit in one team</h2>
                 <p>Each one hands work to the next without a new agency, brief or contract.</p>
               </div>
+              <Hub className="nv-figure nv-figure--wide" label="A hub with eight tiles on dashed links; the tile under the pointer rises and its link turns solid" intensity={0.6} play />
             </div>
             <ul className="rows span-6 start-7">
               <li><span className="rows__name">Leads turn into automation work<small>When outbound finds buyers, the same team automates qualification, follow-up and CRM hygiene.</small></span></li>

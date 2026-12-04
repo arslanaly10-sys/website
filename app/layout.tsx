@@ -79,6 +79,9 @@ html, body { overflow-x: clip; }
   --hairline-mid: var(--muted); --hairline-lo: color-mix(in oklab, var(--ink) 22%, var(--bg)); --hairline-stroke: 1;
   max-width: 440px; margin-top: var(--s-7);
 }
+/* the figures that give a short section its visual (pricing, questions, the About rules): tablet and desktop only,
+   where those sections would otherwise sit mostly empty; on a phone the section already fills its screen */
+@media (max-width: 639px) { .nv-figure--wide { display: none; } }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 `;
 

@@ -1,7 +1,7 @@
 import type { Practice } from "@/lib/content";
 import { ActionBar, Arrow, Closing, MAIN_ACTION, Nav } from "@/components/Kit";
 import ContactForm from "@/components/ContactForm";
-import { Branches, Plot, Relay } from "@lucasmarkes/hairline/react";
+import { Branches, Drawer, Plot, Query, Relay } from "@lucasmarkes/hairline/react";
 
 /* one Hairline figure per practice, in its process section: the work drawn as the thing it moves */
 const figures = {
@@ -64,6 +64,7 @@ export default function PracticePage({ p }: { p: Practice }) {
                 <h2 id="pricing-h">Engagements and pricing</h2>
                 <p>Start with the fixed-price step, then continue month to month. The written proposal after the audit call gives the figure for your scope.</p>
               </div>
+              <Drawer className="nv-figure nv-figure--wide" label="A cabinet of three drawers; the pointer picks one and it slides out" intensity={0.6} play />
             </div>
             <ul className="rows span-6 start-7">
               {p.offers.map(([name, len, pricing, body]) => (
@@ -102,6 +103,7 @@ export default function PracticePage({ p }: { p: Practice }) {
                 <p className="muted">What buyers ask about {kind} work.</p>
               </div>
               <a className="link" href="#start">Send us your question</a>
+              <Query className="nv-figure nv-figure--wide" label="A question mark made of a bent bar over a loose ball; the hook turns toward the pointer" intensity={0.6} play />
             </div>
             <div className="faq span-6 start-7">
               {p.faq.map(([q, a]) => (
