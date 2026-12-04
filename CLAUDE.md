@@ -19,3 +19,7 @@ main action (`MAIN_ACTION`, "Book a free audit") on every page, a headline above
 The home hero's visual is a built sample audit summary (`.nv-doc` in `app/layout.tsx`), labelled as a sample; keep its
 examples free of figures. Review interface changes with the interfaces.dev skills: `/interface-review` for a change,
 `better-interface` for a screen; they sit beside the kit's own checks (layout check.mjs, copy-lint), not in place of them.
+
+UI icons come from Phosphor (`@phosphor-icons/react`, `/ssr` in server components), Regular weight unless a control needs
+Bold at 12px, `currentColor`, `aria-hidden` beside a text label. Never mix in another UI icon set. Tool and product logos
+stay real logo files (`public/assets/icons`), and the kit's animated `Arrow` stays.

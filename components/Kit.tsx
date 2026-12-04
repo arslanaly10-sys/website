@@ -1,3 +1,4 @@
+import { CaretDown, List, X } from "@phosphor-icons/react/ssr";
 import Mark from "@/components/Mark";
 import { practices } from "@/lib/content";
 
@@ -36,9 +37,7 @@ export function Nav({ base = "", current }: { base?: string; current?: string })
           <div className="nav__item">
             <a className="nav__link" href={`${base}#services`} {...cur("services")}>
               Services{" "}
-              <svg className="chev" viewBox="0 0 12 12" aria-hidden="true">
-                <path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
+              <CaretDown className="chev" size={12} weight="bold" aria-hidden="true" />
             </a>
             <div className="nav__menu">
               <div className="wrap grid">
@@ -63,9 +62,8 @@ export function Nav({ base = "", current }: { base?: string; current?: string })
           <a className="btn btn--primary" href={`${base}#start`}>{MAIN_ACTION}</a>
         </div>
         <button className="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
-          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
-            <path d="M2 5h14M2 13h14" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-          </svg>
+          <List className="nv-toggle-open" size={20} aria-hidden="true" />
+          <X className="nv-toggle-close" size={20} aria-hidden="true" />
         </button>
       </div>
     </header>

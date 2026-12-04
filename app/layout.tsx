@@ -131,6 +131,8 @@ main > section > .wrap.grid:has(> * > .nv-tag) { align-content: stretch; }
 .nv-cta p { margin: 0; color: var(--muted); font-size: var(--t-small); max-width: 32ch; }
 @media (max-width: 639px) { .nv-cta > .btn--xl { flex: 1 1 100%; } }
 @media (min-width: 640px) { .nv-cta > .btn--xl { flex: none; width: auto; min-width: 0; } }
+.nv-toggle-close, .nav.is-open .nv-toggle-open { display: none; }   /* Phosphor List, X once the menu is open */
+.nav.is-open .nv-toggle-close { display: block; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 `;
 
