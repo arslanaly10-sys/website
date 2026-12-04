@@ -11,3 +11,6 @@ next-env.d.ts
 .taste-skill/shots/
 .taste-skill/check.txt
 .taste-skill/gate/
+
+# Hallmark working files (audit records, screenshots)
+.hallmark/

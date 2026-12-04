@@ -56,11 +56,14 @@ const pageCss = `
 /* small phones (320 to 379): a shorter hero with the main action alone, a letterbox photo in services, and process,
    pricing, questions and booking as an even two screens */
 @media (max-width: 379px) {
-  .hero--split .hero__kicker, .hero--split .btn--secondary, .hero--split .ly-float { display: none; }
+  .hero--split .btn--secondary, .hero--split .ly-float { display: none; }
   .hero--split .hero__media { min-height: 160px; }
   #services .frame--split { --ratio: 56.25%; }
   #process, #pricing, #questions, #start { --hm: 2; }
 }
+/* Hallmark floor: no sideways scroll at any width (34, also in system.css); field edges at 3:1 or more against the card (40) */
+html, body { overflow-x: clip; }
+.field :is(input, select, textarea) { border-color: var(--muted); }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 `;
 

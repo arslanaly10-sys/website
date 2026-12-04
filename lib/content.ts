@@ -49,12 +49,12 @@ export const practices: Practice[] = [
       "CRM and pipeline operations",
     ],
     services: [
-      ["Outbound lead generation", "Ideal customer profile work, verified lists, and email plus LinkedIn sequences, with domains and deliverability set up before the first send."],
-      ["Appointment setting", "SDR-as-a-service: we qualify replies and book meetings straight into your sales team's calendar."],
-      ["Inbound and SEO", "Technical SEO, content that ranks for buying-intent searches, and landing pages built to convert."],
-      ["Paid media", "Google, LinkedIn and Meta campaigns measured by the pipeline they create."],
-      ["CRM and pipeline ops", "HubSpot setup, lead scoring, routing and dashboards built around your sales stages."],
-      ["Business development", "Account-based campaigns, partnerships and sales collateral for strategic deals."],
+      ["Outbound lead generation", "Verified target lists, email and LinkedIn sequences, deliverability set up first."],
+      ["Appointment setting", "SDRs qualify replies and book meetings into your calendar."],
+      ["Inbound and SEO", "Technical SEO, buying-intent content and landing pages that convert."],
+      ["Paid media", "Google, LinkedIn and Meta ads, measured by pipeline created."],
+      ["CRM and pipeline ops", "HubSpot setup, lead scoring, routing and dashboards."],
+      ["Business development", "Account-based campaigns, partnerships and sales collateral."],
     ],
     offers: [
       ["Pipeline Sprint", "30 days", "Fixed price", "Ideal customer profile, lists, messaging and first campaigns live, with a results review at day 30."],
@@ -182,8 +182,9 @@ export const industries = [
 ];
 
 export const homeFaq: QA[] = [
-  ["Do we have to use all three practices?", "No. Most clients start with one, usually outbound or an AI audit, and add the others when there's a clear reason."],
-  ["How is pricing structured?", "First steps are fixed-scope and fixed-price. Ongoing work is a monthly retainer or a dedicated team. You'll get a written proposal after the audit call."],
-  ["What size companies do you work with?", "B2B companies from roughly 10 to 500 people, from funded startups to established firms modernising how they sell and operate."],
-  ["Which regions do you cover?", "North America, the UK and Europe, and the GCC, with English and Arabic delivery."],
+  ["Do we have to use all three practices?", "No. Most clients start with one, usually outbound or an AI audit."],
+  ["How is pricing structured?", "A fixed-price first step, then a monthly retainer or a dedicated team."],
+  ["Which regions do you cover?", "North America, the UK and Europe, and the GCC, in English and Arabic."],
+  ["Is our data safe with AI tools?", "Yes. We use business-grade APIs that don't train on your data."],
+  ["Do we own the code?", "Yes. Code, designs and infrastructure live in your accounts from day one."],
 ];

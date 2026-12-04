@@ -28,11 +28,7 @@ const lines = [
   "Product design, web and mobile apps, agentic AI",
 ];
 
-const faq = [
-  ...homeFaq,
-  getPractice("ai-automation").faq[0],
-  getPractice("software").faq[0],
-];
+const faq = homeFaq;
 
 export default function Home() {
   const growth = getPractice("growth");
@@ -46,7 +42,6 @@ export default function Home() {
           <div className="wrap">
             <div className="hero-text grid hero__grid">
               <div className="hero__text span-5">
-                <p className="hero__kicker"><span className="dot" aria-hidden="true" />Free 30-minute audit call</p>
                 <h1 id="hero-h">B2B sales leads, AI agents and software</h1>
                 <p className="hero__lead">
                   One senior team books your sales meetings, builds AI agents for repetitive work and ships custom software, starting with a fixed-price sprint.
@@ -181,7 +176,7 @@ export default function Home() {
                 <ul className="rows">
                   {[growth, ai, sw].map((p) => (
                     <li key={p.slug}>
-                      <span className="rows__name">{p.offers[0][0]}<small>{p.label}: {p.offers[0][3]}</small></span>
+                      <span className="rows__name">{p.offers[0][0]}<small>{p.label}</small></span>
                       <span className="rows__value">{p.offers[0][1]}</span>
                     </li>
                   ))}

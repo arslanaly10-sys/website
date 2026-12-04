@@ -80,7 +80,7 @@ export function Closing({ base = "" }: { base?: string }) {
         <div className="closing__cta close--type">
           <div className="section-head">
             <h2 id="close-h">Book a free 30-minute audit</h2>
-            <p>We look at your pipeline and your manual work, then send the three changes worth making first.</p>
+            <p>We review your pipeline and send the three changes worth making first.</p>
           </div>
           <a className="btn btn--primary btn--xl" href={`${base}#start`}>
             {MAIN_ACTION}
@@ -94,13 +94,12 @@ export function Closing({ base = "" }: { base?: string }) {
                 <Mark className="nv-mark" />
                 Northvane
               </a>
-              <p className="footer__lede">Lead generation, AI automation and software for B2B teams.</p>
             </div>
             {practices.map((p) => (
               <div className="span-2 footer__col" key={p.slug}>
                 <h3>{p.label}</h3>
                 <ul>
-                  {p.short.slice(0, 3).map((s) => (
+                  {p.short.slice(0, 2).map((s) => (
                     <li key={s}><a href={`/${p.slug}`}>{s}</a></li>
                   ))}
                 </ul>
@@ -118,10 +117,11 @@ export function Closing({ base = "" }: { base?: string }) {
           <div className="footer__legal">
             <span>&copy; {year} Northvane &nbsp; <a href="/privacy">Privacy</a></span>
             <details className="credits">
-              <summary>Photographs via Wikimedia Commons; product names and logos are trademarks of their owners</summary>
+              <summary>Photo credits and trademarks</summary>
               <p>
-                Paper edges by Dietmar Rabich (CC BY-SA 4.0); notebook by Jan Kahánek (CC0); scattered paper by Brandi Redd (CC0);
-                tunnel by darkday (CC BY 2.0). Tool logos from SVG Logos by Gil Barbara (CC0).
+                Photographs via Wikimedia Commons: paper edges by Dietmar Rabich (CC BY-SA 4.0); notebook by Jan Kahánek (CC0);
+                scattered paper by Brandi Redd (CC0); tunnel by darkday (CC BY 2.0). Tool logos from SVG Logos by Gil Barbara (CC0).
+                Product names and logos are trademarks of their owners.
               </p>
             </details>
           </div>
