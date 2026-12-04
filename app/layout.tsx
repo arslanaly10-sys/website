@@ -53,14 +53,23 @@ const pageCss = `
   #tools .ic-tile--wide { width: 100%; max-width: 100%; }
   #start .rows { display: none; }
 }
-/* small phones (320 to 379): a shorter hero with the main action alone, a letterbox photo in services, and process,
-   pricing, questions and booking as an even two screens */
+/* small phones (320 to 379), the home page (its split hero): a shorter hero with the main action alone, a letterbox
+   photo in services, and process, pricing and booking as an even two screens */
 @media (max-width: 379px) {
   .hero--split .btn--secondary, .hero--split .ly-float { display: none; }
   .hero--split .hero__media { min-height: 160px; }
   #services .frame--split { --ratio: 56.25%; }
-  #process, #pricing, #questions, #start { --hm: 2; }
+  main:has(> .hero--split) :is(#process, #pricing, #start) { --hm: 2; }
 }
+/* small phones, the practice pages (their statement hero): the heading in three lines at most, and services, process
+   and booking, which run past a screen and a half, as an even two screens; pricing and questions grow to their
+   content (questions with a tighter foot, so it fills what it grows to) */
+@media (max-width: 379px) {
+  .hero--statement h1 { font-size: 30px; }
+  main:has(> .hero--statement) :is(#services, #process, #start) { --hm: 2; }
+  main:has(> .hero--statement) #questions { --padb: 32px; }
+}
+@media (max-width: 339px) { .hero--statement h1 { font-size: 28px; } }
 /* Hallmark floor: no sideways scroll at any width (34, also in system.css); field edges at 3:1 or more against the card (40) */
 html, body { overflow-x: clip; }
 .field :is(input, select, textarea) { border-color: var(--muted); }

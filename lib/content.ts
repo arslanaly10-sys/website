@@ -127,7 +127,7 @@ export const practices: Practice[] = [
     title: "Custom Software: product design, web, mobile and agentic AI",
     description:
       "Product discovery, UI/UX design, web and mobile development, agentic AI systems and digital transformation by senior teams.",
-    heading: "Custom software, designed and engineered by senior teams",
+    heading: "Custom software, designed and built by senior teams",
     lede: "From product discovery to launch and scale, we design and build web platforms, mobile apps and agentic AI systems, with the same accountability we bring to growth and automation.",
     outcomes: [
       "Clear scope and estimate before the build",
