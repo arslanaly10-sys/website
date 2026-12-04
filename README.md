@@ -19,6 +19,7 @@ npm run dev
 - `components/ContactForm.tsx`, `components/PracticePage.tsx`: the audit form and the practice page template
 - `public/assets/`: the design system from the taste-skill kit (`system.css`, `system.js`, motion, layout, the picture-develops moment), the tool logos and the photographs
 
+- Hairline (`@lucasmarkes/hairline`): animated isometric line figures that answer the pointer, one per practice page in its process section (Plot on Growth, Relay on AI & Automation, Branches on Custom software), themed to Cobalt by the `.nv-figure` rule in `app/layout.tsx`. Its two skills, `hairline-create` and `hairline-adopt`, draw new figures.
 - Astryx (`@astryxdesign/core`, Meta's React design system): installed as tooling for future app-style pages such as a client portal or dashboards; not used by the marketing pages. Its agent guidance is the `astryx-project` skill (`.claude/skills`, `.agents/skills`, kept by `astryx.config.mjs`); run `npm run astryx -- --help`. `CLAUDE.md` says which design system covers which pages.
 
 The design was dealt by the taste-skill: Host Grotesk on the Cobalt palette, a split hero, a centred nav, a dark closing footer and one moment (the notebook photograph develops as it comes on screen). Every photograph is a licensed stand-in from Wikimedia Commons until your own are shot.

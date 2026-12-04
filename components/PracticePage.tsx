@@ -1,9 +1,21 @@
 import type { Practice } from "@/lib/content";
 import { ActionBar, Arrow, Closing, MAIN_ACTION, Nav } from "@/components/Kit";
 import ContactForm from "@/components/ContactForm";
+import { Branches, Plot, Relay } from "@lucasmarkes/hairline/react";
+
+/* one Hairline figure per practice, in its process section: the work drawn as the thing it moves */
+const figures = {
+  growth: { Figure: Plot, label: "A bar chart of seven tabs that lift as the pointer brushes them" },
+  "ai-automation": { Figure: Relay, label: "A hub with four branches; the path to the tile under the pointer lights hop by hop" },
+  software: { Figure: Branches, label: "A commit graph with a branch forking off main and merging back" },
+} as const;
 
 export default function PracticePage({ p }: { p: Practice }) {
   const [first] = p.offers;
+  const { Figure, label } = figures[p.slug as keyof typeof figures];
+  // "AI" keeps its capitals and takes "an"; the other practices read in lower case
+  const kind = p.slug === "ai-automation" ? "AI and automation" : p.label.toLowerCase();
+  const article = p.slug === "ai-automation" ? "an" : "a";
   return (
     <>
       <Nav base="/" current={p.slug} />
@@ -68,9 +80,10 @@ export default function PracticePage({ p }: { p: Practice }) {
           <div className="wrap grid grid--top">
             <div className="span-5">
               <div className="section-head">
-                <h2 id="process-h">The {p.steps.length} stages of a {p.label.toLowerCase()} project</h2>
+                <h2 id="process-h">The {p.steps.length} stages of {article} {kind} project</h2>
                 <p>Each stage ends with a working demo or a written report.</p>
               </div>
+              <Figure className="nv-figure" label={label} intensity={0.6} play />
             </div>
             <ul className="rows span-6 start-7">
               {p.steps.map(([t, b]) => (
@@ -86,7 +99,7 @@ export default function PracticePage({ p }: { p: Practice }) {
             <div className="span-5">
               <div className="section-head">
                 <h2 id="questions-h">Questions</h2>
-                <p className="muted">What buyers ask about {p.label.toLowerCase()} work.</p>
+                <p className="muted">What buyers ask about {kind} work.</p>
               </div>
               <a className="link" href="#start">Send us your question</a>
             </div>

@@ -64,6 +64,12 @@ const pageCss = `
 /* Hallmark floor: no sideways scroll at any width (34, also in system.css); field edges at 3:1 or more against the card (40) */
 html, body { overflow-x: clip; }
 .field :is(input, select, textarea) { border-color: var(--muted); }
+/* Hairline figures on the practice pages, in the Cobalt palette: the plate is the section's own ground */
+.nv-figure {
+  --hairline-plate: var(--bg); --hairline-hi: var(--accent); --hairline-edge: var(--ink);
+  --hairline-mid: var(--muted); --hairline-lo: color-mix(in oklab, var(--ink) 22%, var(--bg)); --hairline-stroke: 1;
+  max-width: 440px; margin-top: var(--s-7);
+}
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 `;
 
