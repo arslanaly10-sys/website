@@ -32,3 +32,6 @@ Navigation follows [navbar.gallery](https://www.navbar.gallery/) patterns (refer
 `components/Kit.tsx` lists every practice's services from `lib/content.ts`, so a new service appears there by itself.
 Keyboard focus opens it at once; the menu button and the phone sheet's caret are Phosphor icons (`data-own-icons`
 stops system.js from drawing its own).
+
+After a motion change, run `npm run motion-audit` (Animate UI's audit). Hover that moves goes under `@media (hover: hover)`;
+keyboard focus keeps its own unguarded rule. Do not run `animate-ui animate`: it needs shadcn/ui, which this site does not use.
