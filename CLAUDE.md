@@ -27,3 +27,8 @@ stay real logo files (`public/assets/icons`), and the kit's animated `Arrow` sta
 Design research for new sections or app screens: the `refero-design` skill with the Refero MCP server (`.mcp.json`, needs
 the owner's Refero Pro sign-in). Study references for patterns only; never copy another product's screens, copy or brand.
 The house rules above (the kit, the Cobalt palette, Phosphor icons) still decide the build.
+
+Navigation follows [navbar.gallery](https://www.navbar.gallery/) patterns (reference only): the Services mega menu in
+`components/Kit.tsx` lists every practice's services from `lib/content.ts`, so a new service appears there by itself.
+Keyboard focus opens it at once; the menu button and the phone sheet's caret are Phosphor icons (`data-own-icons`
+stops system.js from drawing its own).

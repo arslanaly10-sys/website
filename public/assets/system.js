@@ -78,7 +78,7 @@ function nav() {
   const setOpen = open => {
     nav.classList.toggle('is-open', open);
     document.body.classList.toggle('nav-locked', open);
-    if (toggle) { toggle.setAttribute('aria-expanded', String(open)); toggle.innerHTML = open ? cross : bars; }
+    if (toggle) { toggle.setAttribute('aria-expanded', String(open)); if (!toggle.hasAttribute('data-own-icons')) toggle.innerHTML = open ? cross : bars; }   /* a page's own icon set (data-own-icons) keeps its icons; CSS swaps them on .is-open */
   };
   toggle?.addEventListener('click', () => setOpen(!nav.classList.contains('is-open')));
   nav.querySelectorAll('.nav__item').forEach(item => {

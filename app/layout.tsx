@@ -82,6 +82,23 @@ html, body { overflow-x: clip; }
 /* the figures that give a short section its visual (the About rules): tablet and desktop only,
    where those sections would otherwise sit mostly empty; on a phone the section already fills its screen */
 @media (max-width: 639px) { .nv-figure--wide { display: none; } }
+/* the Services mega menu (navbar.gallery's common pattern): three practice columns of service links and a feature
+   panel for the audit; on the phone sheet the columns stack and the panel gives way to the sheet's own action */
+.menu-col a.menu-col__head { padding: 0 0 var(--s-3); border-bottom: 1px solid var(--line); margin-bottom: var(--s-2); }
+.menu-col__list { list-style: none; margin: 0; padding: 0; display: grid; }
+.menu-col__list a { display: block; padding: var(--s-1) 0; font-weight: 400; color: var(--muted); }
+@media (hover: hover) { .menu-col__list a:hover { color: var(--ink); } }
+.menu-feature { display: grid; align-content: start; gap: var(--s-3); padding: var(--s-5); border-radius: var(--r-md);
+  background: var(--surface); font-size: var(--t-small); }
+.menu-feature p { margin: 0; color: var(--muted); }
+.menu-feature .menu-feature__title { color: var(--ink); font-size: var(--t-body); font-weight: 500; }
+/* the 150ms intent delay is for the pointer: keyboard focus opens the panel at once, so a fast Tab never skips it */
+@media (min-width: 1024px) { html .nav .nav__item:focus-within > .nav__menu { transition-delay: 0s !important; } }
+@media (max-width: 1023px) {
+  .menu-feature { display: none; }
+  .nav.is-open .menu-col a.menu-col__head { border-bottom: 0; margin-bottom: 0; padding-bottom: var(--s-1); }
+  .nav.is-open .menu-col__list { padding-bottom: var(--s-3); }
+}
 /* interface review: a control that takes focus scrolls clear of the fixed header (WCAG 2.4.11) */
 main :is(a[href], button, summary, input, select, textarea) { scroll-margin-top: calc(var(--nav) + var(--s-4)); }
 /* the home hero's visual: a sample of the audit summary, a white sheet on the stone ground (built, not a photograph) */

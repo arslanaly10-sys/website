@@ -39,17 +39,30 @@ export function Nav({ base = "", current }: { base?: string; current?: string })
               Services{" "}
               <CaretDown className="chev" size={12} weight="bold" aria-hidden="true" />
             </a>
+            {/* the phone sheet's expand button, given here so it carries the Phosphor caret (system.js adds its label and state) */}
+            <button className="nav__expand" type="button"><CaretDown size={16} aria-hidden="true" /></button>
+            {/* a mega menu after navbar.gallery's most common pattern: one column per practice, its services as links,
+                and a feature panel for the one action */}
             <div className="nav__menu">
               <div className="wrap grid">
                 {practices.map((p) => (
-                  <div className="menu-col span-4" key={p.slug}>
-                    <p className="t-label">{p.label}</p>
-                    <a href={`/${p.slug}`} {...cur(p.slug)}>
-                      {p.nav}
-                      <span>{p.short.slice(0, 2).join(", ")}</span>
+                  <div className="menu-col span-3" key={p.slug}>
+                    <a className="menu-col__head" href={`/${p.slug}`} {...cur(p.slug)}>
+                      {p.label}
+                      <span>Starts with the {p.offers[0][0]}</span>
                     </a>
+                    <ul className="menu-col__list">
+                      {p.services.map(([t]) => (
+                        <li key={t}><a href={`/${p.slug}#services`}>{t}</a></li>
+                      ))}
+                    </ul>
                   </div>
                 ))}
+                <div className="menu-feature span-3">
+                  <p className="menu-feature__title">Free audit call</p>
+                  <p>30 minutes on your pipeline, manual work and tools, then a written list of the three changes worth making first</p>
+                  <a className="link" href={`${base}#start`}>{MAIN_ACTION}</a>
+                </div>
               </div>
             </div>
           </div>
@@ -61,7 +74,7 @@ export function Nav({ base = "", current }: { base?: string; current?: string })
         <div className="nav__actions">
           <a className="btn btn--primary" href={`${base}#start`}>{MAIN_ACTION}</a>
         </div>
-        <button className="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+        <button className="nav__toggle" type="button" aria-expanded="false" aria-label="Menu" data-own-icons="">
           <List className="nv-toggle-open" size={20} aria-hidden="true" />
           <X className="nv-toggle-close" size={20} aria-hidden="true" />
         </button>

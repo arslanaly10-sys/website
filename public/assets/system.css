@@ -709,7 +709,7 @@ html:not([data-tone="dark"]) :is(.frame--cta, .frame--lit, .footer--statement) {
 .menu-col > .t-label { color: var(--muted); margin-bottom: var(--s-2); }
 .menu-col a { display: grid; gap: var(--s-1); padding: var(--s-2) 0; font-weight: 500; }
 .menu-col a span { font-weight: 400; color: var(--muted); font-size: var(--t-small); }
-.menu-col a:hover { color: var(--action); }
+@media (hover: hover) { .menu-col a:hover { color: var(--action); } }
 .menu-card { display: grid; gap: var(--s-3); }
 .menu-card .panel { --ratio: 56.25%; }
 
