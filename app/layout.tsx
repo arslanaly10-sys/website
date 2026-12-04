@@ -44,6 +44,15 @@ const pageCss = `
 .develop { margin: 0; border-radius: var(--r-lg); overflow: hidden; height: min(560px, var(--ly-fit, 560px)); }
 .develop > img { display: block; width: 100%; height: 100%; object-fit: cover; }
 @media (max-width: 1023px) { .develop { height: auto; aspect-ratio: 4 / 3; margin-top: var(--s-7); } }
+/* phones: the tools mosaic in 3 compact columns, and the booking form without the call notes, so each section fits its screen */
+@media (max-width: 639px) {
+  #tools .ic-grid--cols-4 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #tools .ic-cell { padding: 14px; gap: 10px; }
+  #tools .ic-cell__name { font-size: var(--t-small, 14px); }
+  #tools .ic-cell__meta { display: none; }
+  #tools .ic-tile--wide { width: 100%; max-width: 100%; }
+  #start .rows { display: none; }
+}
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 `;
 
