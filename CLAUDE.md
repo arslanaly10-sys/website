@@ -15,3 +15,7 @@ Two design systems live in this project. Pick by what the page is:
 Calls to action follow [cta.gallery](https://www.cta.gallery/) patterns (reference only, nothing copied): one verb-first
 main action (`MAIN_ACTION`, "Book a free audit") on every page, a headline above it, and a short risk-reducer line beside it
 (`.nv-cta` in the closing band, the hint under the form button) made only of stated facts; never an invented number.
+
+The home hero's visual is a built sample audit summary (`.nv-doc` in `app/layout.tsx`), labelled as a sample; keep its
+examples free of figures. Review interface changes with the interfaces.dev skills: `/interface-review` for a change,
+`better-interface` for a screen; they sit beside the kit's own checks (layout check.mjs, copy-lint), not in place of them.

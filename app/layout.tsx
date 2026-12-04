@@ -82,6 +82,42 @@ html, body { overflow-x: clip; }
 /* the figures that give a short section its visual (the About rules): tablet and desktop only,
    where those sections would otherwise sit mostly empty; on a phone the section already fills its screen */
 @media (max-width: 639px) { .nv-figure--wide { display: none; } }
+/* the home hero's visual: a sample of the audit summary, a white sheet on the stone ground (built, not a photograph) */
+.nv-hero-doc { display: grid; place-items: center; padding: var(--s-7); }
+.nv-doc { width: min(100%, 480px); background: var(--bg); color: var(--ink); border-radius: var(--r-md); padding: var(--s-6); border: 1px solid transparent;
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--p-shade) 6%, transparent), 0 12px 32px color-mix(in srgb, var(--p-shade) 8%, transparent);
+  display: grid; gap: var(--s-5); font-size: var(--t-small); font-variant-numeric: tabular-nums; }
+.nv-doc__top { display: flex; justify-content: space-between; align-items: center; gap: var(--s-4); color: var(--muted); }
+.nv-doc__brand { display: inline-flex; align-items: center; color: var(--ink); font-weight: 500; }
+.nv-doc__title { margin: 0; font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(22px, 1.9vw, 28px);
+  line-height: 1.15; letter-spacing: var(--display-tracking); text-wrap: balance; }
+.nv-doc__meta { margin: 0; display: flex; gap: var(--s-6); }
+.nv-doc__meta div { display: grid; gap: 2px; }
+.nv-doc__meta dt { color: var(--muted); }
+.nv-doc__meta dd { margin: 0; }
+.nv-doc__list { margin: 0; padding: 0; list-style: none; counter-reset: nv; border-top: 1px solid var(--line); }
+.nv-doc__list li { counter-increment: nv; display: grid; grid-template-columns: 28px minmax(0, 1fr); column-gap: var(--s-2);
+  padding: var(--s-4) 0; border-bottom: 1px solid var(--line); }
+.nv-doc__list li::before { content: counter(nv); grid-row: span 2; color: var(--accent); font-weight: 500; }
+.nv-doc__list b { font-weight: 500; font-size: var(--t-body); line-height: 1.4; }
+.nv-doc__list span { color: var(--muted); margin-top: 2px; }
+.nv-doc__foot { display: grid; gap: 2px; }
+.nv-doc__foot span { color: var(--muted); }
+.nv-doc__foot b { font-weight: 500; }
+.nv-doc__meta dd { white-space: nowrap; }
+/* below 1280 the media is shorter than the sheet: the sheet runs off its foot on purpose, a view that invites the scroll */
+@media (max-width: 1279px) {
+  .nv-hero-doc { padding: var(--s-6) var(--s-6) 0; place-items: start center; }
+  .nv-doc { border-end-start-radius: 0; border-end-end-radius: 0; }
+}
+@media (min-width: 1024px) and (max-width: 1279px), (min-width: 1280px) and (max-height: 860px) { .nv-doc__meta { display: none; } }
+@media (max-width: 639px) {
+  .nv-hero-doc { padding: var(--s-5) var(--s-5) 0; }
+  .nv-doc { padding: var(--s-5); gap: var(--s-4); }
+  .nv-doc__brand { display: none; }
+  .nv-doc__meta, .nv-doc__list span { display: none; }
+  .nv-doc__list b { font-size: var(--t-small); }
+}
 /* the closing action at its own width with its risk-reducer beside it (cta.gallery); unslop polish: the price tag (the signature) sets the first step's
    length or terms large in pricing, where a stand-in photo or a drawn drawer stood (tablet and desktop) */
 .nv-tag { margin: auto 0 0; padding-top: var(--s-8); display: grid; gap: var(--s-2); }

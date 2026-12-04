@@ -123,8 +123,8 @@ export function Closing({ base = "" }: { base?: string }) {
             <details className="credits">
               <summary>Photo credits and trademarks</summary>
               <p>
-                Photographs via Wikimedia Commons: paper edges by Dietmar Rabich (CC BY-SA 4.0); notebook by Jan Kahánek (CC0);
-                scattered paper by Brandi Redd (CC0); tunnel by darkday (CC BY 2.0). Tool logos from SVG Logos by Gil Barbara (CC0).
+                Photographs via Wikimedia Commons: notebook by Jan Kahánek (CC0);
+                scattered paper by Brandi Redd (CC0). Tool logos from SVG Logos by Gil Barbara (CC0).
                 Product names and logos are trademarks of their owners.
               </p>
             </details>

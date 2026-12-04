@@ -1,10 +1,11 @@
 import { ActionBar, Arrow, Closing, MAIN_ACTION, Nav } from "@/components/Kit";
+import Mark from "@/components/Mark";
 import ContactForm from "@/components/ContactForm";
 import { homeFaq, getPractice } from "@/lib/content";
 
 /* type: service
    deal: hero split, nav-centre, close-type, footer-dark, rhythm surface-pairs, buttons solid, mark: the client's N
-   moments: picture-develops in #process
+   moments: picture-develops in #process; the hero's visual is a built sample of the audit summary (no photograph)
    screens at 1440x900: hero 1, services 1, process 1, pricing 1, tools 1, questions 1, start 1, closing 1 */
 
 const tools: [file: string, name: string, use: string, shape?: string][] = [
@@ -51,23 +52,28 @@ export default function Home() {
                   <a className="btn btn--secondary" href="#services">See the services</a>
                 </div>
               </div>
-              <div className="hero__media span-6 start-7">
-                <img
-                  src="/assets/img/photo-c826.webp"
-                  srcSet="/assets/img/photo-c826-500.webp 500w, /assets/img/photo-c826-960.webp 960w, /assets/img/photo-c826-1280.webp 1280w, /assets/img/photo-c826.webp 1920w"
-                  sizes="(max-width: 1023px) 100vw, 50vw"
-                  width={1920}
-                  height={1444}
-                  alt="Curved sheets of paper lit in teal and mint against a black background"
-                  fetchPriority="high"
-                  decoding="async"
-                  data-source="library-057"
-                  data-subject="texture"
-                />
-                <div className="ly-float">
-                  <div className="ly-float__row"><span>First step</span><span>2 weeks</span></div>
-                  <div className="ly-float__title">AI readiness audit, fixed price</div>
-                </div>
+              {/* the hero's visual: the deliverable itself, a sample of the written summary sent after the audit call */}
+              <div className="hero__media span-6 start-7 nv-hero-doc">
+                <article className="nv-doc" aria-label="A sample audit summary">
+                  <header className="nv-doc__top">
+                    <span className="nv-doc__brand"><Mark className="nv-mark" />Northvane</span>
+                    <span>Sample audit summary</span>
+                  </header>
+                  <p className="nv-doc__title">Three changes worth making first</p>
+                  <dl className="nv-doc__meta">
+                    <div><dt>Call</dt><dd>30 minutes</dd></div>
+                    <div><dt>Sent</dt><dd>Within one business day</dd></div>
+                  </dl>
+                  <ol className="nv-doc__list" role="list">
+                    <li><b>Warm up two sending domains before the next campaign</b><span>Growth</span></li>
+                    <li><b>Read supplier invoices into the finance system automatically</b><span>AI &amp; Automation</span></li>
+                    <li><b>Replace the shared quote spreadsheet with a client portal</b><span>Custom software</span></li>
+                  </ol>
+                  <footer className="nv-doc__foot">
+                    <span>Proposed first step</span>
+                    <b>AI Readiness Audit, 2 weeks, fixed price</b>
+                  </footer>
+                </article>
               </div>
             </div>
           </div>
