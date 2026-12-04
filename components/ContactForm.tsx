@@ -47,7 +47,7 @@ export default function ContactForm() {
         <button className="btn btn--primary" type="submit">{MAIN_ACTION}</button>
       </div>
       <p className="form__status" role="status" data-form-status />
-      <p className="t-small muted">We reply within one business day.</p>
+      <p className="t-small muted">We reply within one business day</p>
     </form>
   );
 }

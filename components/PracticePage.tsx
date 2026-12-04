@@ -1,7 +1,7 @@
-import type { Practice } from "@/lib/content";
+import { homeFaq, type Practice } from "@/lib/content";
 import { ActionBar, Arrow, Closing, MAIN_ACTION, Nav } from "@/components/Kit";
 import ContactForm from "@/components/ContactForm";
-import { Branches, Drawer, Plot, Query, Relay } from "@lucasmarkes/hairline/react";
+import { Branches, Plot, Relay } from "@lucasmarkes/hairline/react";
 
 /* one Hairline figure per practice, in its process section: the work drawn as the thing it moves */
 const figures = {
@@ -64,13 +64,13 @@ export default function PracticePage({ p }: { p: Practice }) {
                 <h2 id="pricing-h">Engagements and pricing</h2>
                 <p>Start with the fixed-price step, then continue month to month. The written proposal after the audit call gives the figure for your scope.</p>
               </div>
-              <Drawer className="nv-figure nv-figure--wide" label="A cabinet of three drawers; the pointer picks one and it slides out" intensity={0.6} play />
+              <p className="nv-tag"><b>{first[1]}</b><span>{first[0]}, {first[2].replace(/^\w/, (c) => c.toLowerCase())}</span></p>
             </div>
             <ul className="rows span-6 start-7">
               {p.offers.map(([name, len, pricing, body]) => (
                 <li key={name}>
                   <span className="rows__name">{name}<small>{body}</small></span>
-                  <span className="rows__value">{len}, {pricing.toLowerCase()}</span>
+                  <span className="rows__value">{len}, {pricing.replace(/^\w/, (c) => c.toLowerCase())}</span>
                 </li>
               ))}
             </ul>
@@ -84,7 +84,7 @@ export default function PracticePage({ p }: { p: Practice }) {
                 <h2 id="process-h">The {p.steps.length} stages of {article} {kind} project</h2>
                 <p>Each stage ends with a working demo or a written report.</p>
               </div>
-              <Figure className="nv-figure" label={label} intensity={0.6} play />
+              <Figure className="nv-figure" label={label} intensity={0.6} />
             </div>
             <ul className="rows span-6 start-7">
               {p.steps.map(([t, b]) => (
@@ -103,11 +103,14 @@ export default function PracticePage({ p }: { p: Practice }) {
                 <p className="muted">What buyers ask about {kind} work.</p>
               </div>
               <a className="link" href="#start">Send us your question</a>
-              <Query className="nv-figure nv-figure--wide" label="A question mark made of a bent bar over a loose ball; the hook turns toward the pointer" intensity={0.6} play />
             </div>
             <div className="faq span-6 start-7">
               {p.faq.map(([q, a]) => (
                 <details className="faq__item" key={q} open><summary>{q}</summary><p>{a}</p></details>
+              ))}
+              {/* the two every buyer asks (pricing, regions), from 640px up, where the section would otherwise sit half empty */}
+              {homeFaq.slice(1, 3).map(([q, a]) => (
+                <details className="faq__item nv-wide" key={q} open><summary>{q}</summary><p>{a}</p></details>
               ))}
             </div>
           </div>

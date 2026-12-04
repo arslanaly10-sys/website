@@ -79,9 +79,19 @@ html, body { overflow-x: clip; }
   --hairline-mid: var(--muted); --hairline-lo: color-mix(in oklab, var(--ink) 22%, var(--bg)); --hairline-stroke: 1;
   max-width: 440px; margin-top: var(--s-7);
 }
-/* the figures that give a short section its visual (pricing, questions, the About rules): tablet and desktop only,
+/* the figures that give a short section its visual (the About rules): tablet and desktop only,
    where those sections would otherwise sit mostly empty; on a phone the section already fills its screen */
 @media (max-width: 639px) { .nv-figure--wide { display: none; } }
+/* unslop polish: the closing action at its own width, not a bar; the price tag (the signature) sets the first step's
+   length or terms large in pricing, where a stand-in photo or a drawn drawer stood (tablet and desktop) */
+.nv-tag { margin: auto 0 0; padding-top: var(--s-8); display: grid; gap: var(--s-2); }
+main > section > .wrap.grid:has(> * > .nv-tag) { align-content: stretch; }
+:has(> .nv-tag) { align-self: stretch; display: flex; flex-direction: column; }   /* docked at the section's foot */
+.nv-tag b { font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(56px, 6.4vw, 104px);
+  line-height: 1; letter-spacing: var(--display-tracking-xl); font-variant-numeric: tabular-nums; }
+.nv-tag span { font-size: var(--t-small); color: var(--muted); }
+@media (max-width: 639px) { .nv-tag, .faq > .faq__item.nv-wide { display: none; } }
+@media (min-width: 640px) { .closing__cta.close--type > .btn--xl:not(.btn--wide) { width: auto; align-self: start; } }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 `;
 

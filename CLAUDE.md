@@ -4,9 +4,9 @@ Two design systems live in this project. Pick by what the page is:
 
 - **Marketing pages** (home, practice pages, about, privacy): the taste-skill kit in `public/assets`, through
   `components/Kit.tsx` and the `design-taste-frontend` skill. Keep these on the kit; do not move them to Astryx.
-- **Hairline figures** (`@lucasmarkes/hairline/react`) are the visual of a short section on the practice and About pages:
-  process (one per practice), pricing (Drawer), questions (Query), and the two About sections (Format, Hub). Styled by
-  `.nv-figure`; `.nv-figure--wide` shows only from 640px up. The plate takes the section's own ground (`var(--bg)`).
+- **Hairline figures** (`@lucasmarkes/hairline/react`): one per practice page, in its process section, and the two About
+  sections (Format, Hub). Still until the pointer arrives (no `play`). Styled by `.nv-figure`; `.nv-figure--wide` shows
+  only from 640px up. The plate takes the section's own ground (`var(--bg)`). Not in pricing or questions (unslop pass).
 - **New app-style pages** (a client portal, dashboards, admin or reporting screens): Astryx
   (`@astryxdesign/core`, the `astryx-project` skill, `npx astryx ...`). Load Astryx's `reset.css` and `astryx.css`
   only in that part's own layout (for example `app/portal/layout.tsx`), never in `app/layout.tsx`, and theme it

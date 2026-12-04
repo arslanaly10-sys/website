@@ -120,10 +120,10 @@ export default function Home() {
                 <p>The same order for outbound, automation and software work.</p>
               </div>
               <ul className="rows">
-                <li><span className="rows__name">Audit<small>A 30-minute call, then a written list of the three changes worth making first.</small></span><span className="rows__value">Free</span></li>
-                <li><span className="rows__name">Sprint<small>A fixed-price first step: a pipeline sprint, an AI audit or a discovery sprint.</small></span><span className="rows__value">2 to 4 weeks</span></li>
-                <li><span className="rows__name">Build<small>Work happens in your HubSpot, your automation accounts and your cloud, with a demo every two weeks.</small></span><span className="rows__value">Your accounts</span></li>
-                <li><span className="rows__name">Run<small>A monthly retainer or a dedicated team, reported against the number agreed in the sprint.</small></span><span className="rows__value">Monthly</span></li>
+                <li><span className="rows__name">Audit<small>A 30-minute call, then a written list of the three changes worth making first</small></span><span className="rows__value">Free</span></li>
+                <li><span className="rows__name">Sprint<small>A fixed-price first step: a pipeline sprint, an AI audit or a discovery sprint</small></span><span className="rows__value">2 to 4 weeks</span></li>
+                <li><span className="rows__name">Build<small>Work happens in your HubSpot, your automation accounts and your cloud, with a demo every two weeks</small></span><span className="rows__value">Your accounts</span></li>
+                <li><span className="rows__name">Run<small>A monthly retainer or a dedicated team, reported against the number agreed in the sprint</small></span><span className="rows__value">Monthly</span></li>
               </ul>
             </div>
             <figure className="develop span-6 start-7" data-moment="picture-develops">
@@ -166,40 +166,26 @@ export default function Home() {
           </div>
         </section>
         <section className="section" id="pricing" aria-labelledby="pricing-h">
-          <div className="wrap">
-            <div className="grid grid--top">
-              <div className="span-5">
-                <div className="section-head">
-                  <h2 id="pricing-h">First steps and ongoing work</h2>
-                  <p>Each practice opens with a fixed-price sprint. The proposal after the audit call gives the figure.</p>
-                </div>
-                <ul className="rows">
-                  {[growth, ai, sw].map((p) => (
-                    <li key={p.slug}>
-                      <span className="rows__name">{p.offers[0][0]}<small>{p.label}</small></span>
-                      <span className="rows__value">{p.offers[0][1]}</span>
-                    </li>
-                  ))}
-                  <li>
-                    <span className="rows__name">Ongoing work<small>{growth.offers[1][0]}, {ai.offers[2][0]} or a {sw.offers[2][0].toLowerCase()}, reported every month.</small></span>
-                    <span className="rows__value">Monthly</span>
-                  </li>
-                </ul>
+          <div className="wrap grid grid--top">
+            <div className="span-5">
+              <div className="section-head">
+                <h2 id="pricing-h">First steps and ongoing work</h2>
+                <p>Each practice opens with a fixed-price sprint. The proposal after the audit call gives the figure.</p>
               </div>
-              <div className="frame frame--photo frame--split span-6 start-7">
-                <img
-                  className="frame__img"
-                  src="/assets/img/photo-c734-500.webp"
-                  width={500}
-                  height={332}
-                  alt="A round tunnel lit by a headlamp, rings of teal light receding into the dark"
-                  loading="lazy"
-                  decoding="async"
-                  data-source="library-057"
-                  data-subject="texture"
-                />
-              </div>
+              <p className="nv-tag"><b>Fixed price</b><span>The first sprint in every practice</span></p>
             </div>
+            <ul className="rows span-6 start-7">
+              {[growth, ai, sw].map((p) => (
+                <li key={p.slug}>
+                  <span className="rows__name">{p.offers[0][0]}<small>{p.label}</small></span>
+                  <span className="rows__value">{p.offers[0][1]}, {p.offers[0][2].replace(/^\w/, (c) => c.toLowerCase())}</span>
+                </li>
+              ))}
+              <li>
+                <span className="rows__name">Ongoing work<small>{growth.offers[1][0]}, {ai.offers[2][0]} or a {sw.offers[2][0].toLowerCase()}, reported every month</small></span>
+                <span className="rows__value">Monthly</span>
+              </li>
+            </ul>
           </div>
         </section>
 
@@ -231,9 +217,9 @@ export default function Home() {
                 <p>Tell us where you want to grow. We reply within one business day with a time for the call.</p>
               </div>
               <ul className="rows">
-                <li><span className="rows__name">The call<small>30 minutes on your pipeline, your manual work and the tools you run.</small></span></li>
-                <li><span className="rows__name">The summary<small>A written list of the three changes worth making first, sent after the call.</small></span></li>
-                <li><span className="rows__name">The proposal<small>A fixed-price first sprint, if there is a fit.</small></span></li>
+                <li><span className="rows__name">The call<small>30 minutes on your pipeline, your manual work and the tools you run</small></span></li>
+                <li><span className="rows__name">The summary<small>A written list of the three changes worth making first, sent after the call</small></span></li>
+                <li><span className="rows__name">The proposal<small>A fixed-price first sprint, if there is a fit</small></span></li>
               </ul>
             </div>
             <div className="card span-6 start-7">
