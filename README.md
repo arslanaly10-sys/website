@@ -28,3 +28,7 @@ npm run dev
 
 `.claude/skills/design-taste-frontend` is the third-party [taste-skill](https://github.com/Leonxlnx/taste-skill), installed with `npx skills add Leonxlnx/taste-skill`.
 It adds design guidance and a Stop hook that checks pages in headless Chrome.
+
+## Deployment
+
+The Vercel project `northvane` is connected to this repository. Every push to `main` deploys to production at https://northvane-mocha.vercel.app, and other branches get their own preview URLs.
