@@ -11,3 +11,7 @@ Two design systems live in this project. Pick by what the page is:
   (`@astryxdesign/core`, the `astryx-project` skill, `npx astryx ...`). Load Astryx's `reset.css` and `astryx.css`
   only in that part's own layout (for example `app/portal/layout.tsx`), never in `app/layout.tsx`, and theme it
   to the Cobalt palette (cobalt #2f4bff, graphite #14171c, stone #e9e6e1, white).
+
+Calls to action follow [cta.gallery](https://www.cta.gallery/) patterns (reference only, nothing copied): one verb-first
+main action (`MAIN_ACTION`, "Book a free audit") on every page, a headline above it, and a short risk-reducer line beside it
+(`.nv-cta` in the closing band, the hint under the form button) made only of stated facts; never an invented number.

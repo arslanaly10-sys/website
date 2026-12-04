@@ -25,6 +25,8 @@ npm run dev
 
 The design was dealt by the taste-skill: Host Grotesk on the Cobalt palette, a split hero, a centred nav, a dark closing footer and one moment (the notebook photograph develops as it comes on screen). Every photograph is a licensed stand-in from Wikimedia Commons until your own are shot.
 
+- CTA reference: [cta.gallery](https://www.cta.gallery/) (a curated gallery of call-to-action designs, no code or licence to reuse) is the reference for the site's calls to action. Its patterns in use here: a verb-first label naming what the buyer gets ("Book a free audit"), a headline above one short action, and a risk-reducer line beside the button and under the form button, built only from facts the page already states (free, 30 minutes, a written summary, a reply within one business day). No invented proof numbers.
+
 ## Environment variables
 
 | Name | Purpose |

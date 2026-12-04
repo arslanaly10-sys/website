@@ -82,7 +82,7 @@ html, body { overflow-x: clip; }
 /* the figures that give a short section its visual (the About rules): tablet and desktop only,
    where those sections would otherwise sit mostly empty; on a phone the section already fills its screen */
 @media (max-width: 639px) { .nv-figure--wide { display: none; } }
-/* unslop polish: the closing action at its own width, not a bar; the price tag (the signature) sets the first step's
+/* the closing action at its own width with its risk-reducer beside it (cta.gallery); unslop polish: the price tag (the signature) sets the first step's
    length or terms large in pricing, where a stand-in photo or a drawn drawer stood (tablet and desktop) */
 .nv-tag { margin: auto 0 0; padding-top: var(--s-8); display: grid; gap: var(--s-2); }
 main > section > .wrap.grid:has(> * > .nv-tag) { align-content: stretch; }
@@ -91,7 +91,10 @@ main > section > .wrap.grid:has(> * > .nv-tag) { align-content: stretch; }
   line-height: 1; letter-spacing: var(--display-tracking-xl); font-variant-numeric: tabular-nums; }
 .nv-tag span { font-size: var(--t-small); color: var(--muted); }
 @media (max-width: 639px) { .nv-tag, .faq > .faq__item.nv-wide { display: none; } }
-@media (min-width: 640px) { .closing__cta.close--type > .btn--xl:not(.btn--wide) { width: auto; align-self: start; } }
+.nv-cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4) var(--s-6); }
+.nv-cta p { margin: 0; color: var(--muted); font-size: var(--t-small); max-width: 32ch; }
+@media (max-width: 639px) { .nv-cta > .btn--xl { flex: 1 1 100%; } }
+@media (min-width: 640px) { .nv-cta > .btn--xl { flex: none; width: auto; min-width: 0; } }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 `;
 

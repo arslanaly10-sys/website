@@ -82,10 +82,14 @@ export function Closing({ base = "" }: { base?: string }) {
             <h2 id="close-h">Book a free 30-minute audit</h2>
             <p>We review your pipeline and send the three changes worth making first.</p>
           </div>
-          <a className="btn btn--primary btn--xl" href={`${base}#start`}>
-            {MAIN_ACTION}
-            <Arrow />
-          </a>
+          {/* the action with its risk-reducer beside it (a cta.gallery pattern): only facts the page already states */}
+          <div className="nv-cta">
+            <a className="btn btn--primary btn--xl" href={`${base}#start`}>
+              {MAIN_ACTION}
+              <Arrow />
+            </a>
+            <p>Free and 30 minutes long, with a written summary after the call</p>
+          </div>
         </div>
         <div className="closing__links">
           <div className="grid">
