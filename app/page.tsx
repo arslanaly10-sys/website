@@ -4,7 +4,7 @@ import ContactForm from "@/components/ContactForm";
 import { homeFaq, getPractice } from "@/lib/content";
 
 /* type: service
-   deal: hero split, nav-centre, close-type, footer-dark, rhythm surface-pairs, buttons solid, mark: the client's N
+   deal: hero product (after supahero.io), nav-centre, close-type, footer-dark, rhythm surface-pairs, buttons solid, mark: the client's N
    moments: picture-develops in #process; the hero's visual is a built sample of the audit summary (no photograph)
    screens at 1440x900: hero 1, services 1, process 1, pricing 1, tools 1, questions 1, start 1, closing 1 */
 
@@ -39,21 +39,21 @@ export default function Home() {
     <>
       <Nav />
       <main id="top">
-        <section className="hero hero--split" data-enter aria-labelledby="hero-h">
+        {/* the hero after supahero.io's most common pattern (reference only): a large left-aligned headline, one short
+            line and the two actions, then the product view wide below it, running off the first screen */}
+        <section className="hero hero--product nv-hero" data-enter aria-labelledby="hero-h">
           <div className="wrap">
-            <div className="hero-text grid hero__grid">
-              <div className="hero__text span-5">
+            <div className="hero-text hero__in">
+              <div className="hero__head">
                 <h1 id="hero-h">B2B sales leads, AI agents and software</h1>
-                <p className="hero__lead">
-                  One senior team books your sales meetings, builds AI agents for repetitive work and ships custom software, starting with a fixed-price sprint.
-                </p>
+                <p className="hero__lead">One senior team for sales meetings, AI agents and custom software, starting with a fixed-price sprint</p>
                 <div className="btn-row">
                   <a className="btn btn--primary" href="#start">{MAIN_ACTION}<Arrow /></a>
                   <a className="btn btn--secondary" href="#services">See the services</a>
                 </div>
               </div>
               {/* the hero's visual: the deliverable itself, a sample of the written summary sent after the audit call */}
-              <div className="hero__media span-6 start-7 nv-hero-doc">
+              <div className="hero__stage nv-hero-doc">
                 <article className="nv-doc" aria-label="A sample audit summary">
                   <header className="nv-doc__top">
                     <span className="nv-doc__brand"><Mark className="nv-mark" />Northvane</span>

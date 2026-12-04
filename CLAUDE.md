@@ -16,8 +16,12 @@ Calls to action follow [cta.gallery](https://www.cta.gallery/) patterns (referen
 main action (`MAIN_ACTION`, "Book a free audit") on every page, a headline above it, and a short risk-reducer line beside it
 (`.nv-cta` in the closing band, the hint under the form button) made only of stated facts; never an invented number.
 
-The home hero's visual is a built sample audit summary (`.nv-doc` in `app/layout.tsx`), labelled as a sample; keep its
-examples free of figures. Review interface changes with the interfaces.dev skills: `/interface-review` for a change,
+The home hero follows [supahero.io](https://supahero.io/)'s most common pattern (reference only, nothing copied): a large
+left-aligned headline (weight 600, two lines), one short grey line and the two actions, then the product view wide below
+(`.nv-hero` on the kit's `hero--product`). That view is a built sample audit summary (`.nv-doc` in `app/layout.tsx`),
+labelled as a sample; keep its examples free of figures. Its three changes and first step write in on load, about 120ms
+apart (CSS only); rows, questions and tool tiles below the first screen rise 8px into view once (`public/assets/nv-reveal.js`,
+which alone hides them, so content shows without scripting). Both stop under reduced motion and `data-motion="off"`. Review interface changes with the interfaces.dev skills: `/interface-review` for a change,
 `better-interface` for a screen; they sit beside the kit's own checks (layout check.mjs, copy-lint), not in place of them.
 
 UI icons come from Phosphor (`@phosphor-icons/react`, `/ssr` in server components), Regular weight unless a control needs

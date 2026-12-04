@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "astryx": "node node_modules/@astryxdesign/cli/clients/cli/bin/astryx.mjs",
-    "motion-audit": "npx -y @animate-ui/cli@latest audit app components public/assets/system.css public/assets/motion public/assets/layout public/assets/ui public/assets/icons public/assets/moments"
+    "motion-audit": "npx -y @animate-ui/cli@latest audit app components public/assets/system.css public/assets/motion public/assets/layout public/assets/ui public/assets/icons public/assets/moments public/assets/nv-reveal.js"
   },
   "dependencies": {
     "@astryxdesign/core": "0.7.18",
