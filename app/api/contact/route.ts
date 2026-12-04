@@ -6,8 +6,10 @@ export async function POST(req: Request) {
   // A plain form post (JavaScript off) gets a page, not JSON: a 303 to /request with the outcome.
   // system.js sends Accept: application/json and keeps the JSON answers below.
   const page = !(req.headers.get("accept") ?? "").includes("application/json");
+  // the Arabic form sends locale=ar, so its no-JavaScript answer is the Arabic request page
+  let base = (req.headers.get("referer") ?? "").includes("/ar/") ? "/ar" : "";
   const answer = (status: "sent" | "fields" | "failed", json: Record<string, unknown>, code = 200) =>
-    page ? NextResponse.redirect(new URL(`/request?status=${status}`, req.url), 303) : NextResponse.json(json, { status: code });
+    page ? NextResponse.redirect(new URL(`${base}/request?status=${status}`, req.url), 303) : NextResponse.json(json, { status: code });
   let body: Record<string, unknown>;
   try {
     // The site's form posts FormData (system.js); JSON is accepted too, for other clients.
@@ -18,6 +20,7 @@ export async function POST(req: Request) {
   } catch {
     return answer("fields", { error: "Invalid request" }, 400);
   }
+  if (body.locale === "ar") base = "/ar";
   // Honeypot field: real visitors never fill it.
   if (clean(body.website)) return answer("sent", { ok: true });
 
@@ -27,6 +30,7 @@ export async function POST(req: Request) {
     company: clean(body.company, 200),
     region: clean(body.region, 100),
     interest: clean(body.interest, 200),
+    locale: clean(body.locale, 5) || "en",
     message: clean(body.message),
     submittedAt: new Date().toISOString(),
     source: "northvane-website",

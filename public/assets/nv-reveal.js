@@ -4,7 +4,7 @@
    screenshot (as motion.js) nothing is hidden. After its transition each item drops the classes, so the
    kit's own hover rules are untouched. */
 const html = document.documentElement;
-const SEL = 'main > section:not(.hero) :is(.rows > li, .faq > .faq__item, .ic-cell)';
+const SEL = 'main > section:not(.hero) :is(.rows > li, .faq > .faq__item, .ic-cell, .nv-card, .nv-checks > li)';
 const shot = /HeadlessChrome/.test(navigator.userAgent) && html.dataset.motion !== 'live';
 if (html.dataset.motion !== 'off' && !shot && 'IntersectionObserver' in window &&
     !matchMedia('(prefers-reduced-motion: reduce)').matches) {

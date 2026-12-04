@@ -1,0 +1,247 @@
+/* Northvane page CSS, loaded after the kit by both root layouts (English and Arabic). The palette and fonts are in
+   components/RootShell.tsx; this file holds only what the kit does not: the hero's flow, the cards, the photo frames,
+   the dark look's few touches and the right-to-left fixes. */
+
+/* ---------------------------------------------------------------- base */
+html, body { overflow-x: clip; }   /* Hallmark floor 34: no sideways scroll at any width */
+body { -webkit-font-smoothing: antialiased; }
+.nv-mark { width: 0.9em; height: 0.9em; margin-inline-end: 0.3em; flex: none; color: var(--accent); }
+.footer__mark .nv-mark { color: currentColor; }
+.rows .rows__name small { display: block; font-weight: 400; color: var(--muted); font-size: var(--t-small); margin-top: var(--s-1); }
+.rows .rows__name a { color: inherit; text-decoration: none; }
+@media (hover: hover) { .rows .rows__name a:hover { text-decoration: underline; text-underline-offset: 4px; } }
+.field :is(input, select, textarea) { border-color: color-mix(in oklab, var(--ink) 32%, transparent); background: color-mix(in oklab, var(--bg) 70%, black); color: var(--ink); }
+.card { background: var(--surface); border: 1px solid var(--line); }
+main :is(a[href], button, summary, input, select, textarea) { scroll-margin-top: calc(var(--nav) + var(--s-4)); }
+.nv-sub { font-size: var(--t-body); font-weight: 500; color: var(--muted); margin: var(--s-7) 0 var(--s-3); }
+.nv-kicker { margin: 0 0 var(--s-5); color: var(--muted); font-size: var(--t-small); }
+.nv-kicker a { color: var(--muted); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+@media (hover: hover) { .nv-kicker a:hover { color: var(--ink); } }
+
+/* a small label, sentence case, never tracked capitals */
+.nv-chip { display: inline-flex; align-items: center; height: 24px; padding: 0 var(--s-2); border-radius: 999px;
+  border: 1px solid var(--line-strong); color: var(--muted); font-size: 13px; font-weight: 500; white-space: nowrap; }
+.nv-chip--accent { border-color: color-mix(in oklab, var(--accent) 45%, transparent); color: var(--accent); }
+
+/* ---------------------------------------------------------------- nav: the language switch */
+.nv-lang { font-weight: 500; }
+.nav__actions { gap: var(--s-4); }
+.nv-lang--bar { color: var(--muted); text-decoration: none; font-size: var(--t-small); }
+@media (hover: hover) { .nv-lang--bar:hover { color: var(--ink); } }
+.nv-lang-item { display: none; }
+@media (max-width: 1023px) { .nv-lang--bar { display: none; } .nav.is-open .nv-lang-item { display: block; } }
+
+/* the Services mega menu (navbar.gallery's common pattern): three practice columns of service links and a panel for
+   the one action; on the phone sheet the columns stack and the panel gives way to the sheet's own action */
+.menu-col a.menu-col__head { padding: 0 0 var(--s-3); border-bottom: 1px solid var(--line); margin-bottom: var(--s-2); }
+.menu-col__list { list-style: none; margin: 0; padding: 0; display: grid; }
+.menu-col__list a { display: block; padding: var(--s-1) 0; font-weight: 400; color: var(--muted); }
+@media (hover: hover) { .menu-col__list a:hover { color: var(--ink); } }
+.menu-feature { display: grid; align-content: start; gap: var(--s-3); padding: var(--s-5); border-radius: var(--r-md);
+  background: var(--surface); border: 1px solid var(--line); font-size: var(--t-small); }
+.menu-feature p { margin: 0; color: var(--muted); }
+.menu-feature .menu-feature__title { color: var(--ink); font-size: var(--t-body); font-weight: 500; }
+@media (min-width: 1024px) { html .nav .nav__item:focus-within > .nav__menu { transition-delay: 0s !important; } }
+@media (max-width: 1023px) {
+  .menu-feature { display: none; }
+  .nav.is-open .menu-col a.menu-col__head { border-bottom: 0; margin-bottom: 0; padding-bottom: var(--s-1); }
+  .nav.is-open .menu-col__list { padding-bottom: var(--s-3); }
+}
+.nv-toggle-close, .nav.is-open .nv-toggle-open { display: none; }
+.nav.is-open .nv-toggle-close { display: block; }
+
+/* ---------------------------------------------------------------- the home hero (after supahero.io: headline first,
+   the product view wide below). The lead's phrase rotates; the stage shows a reply becoming a booked meeting. */
+.nv-hero .hero__head { display: block; }
+.nv-hero h1 { max-width: 17ch; margin: 0; }
+.nv-hero .hero__lead { color: var(--muted); max-width: 46ch; margin-top: var(--s-5); }
+.nv-hero .btn-row { margin-top: var(--s-6); justify-content: flex-start; }
+.nv-rotate { display: inline-grid; color: var(--ink); font-weight: 500; vertical-align: bottom; }
+.nv-rotate__word { grid-area: 1 / 1; white-space: nowrap; }
+.nv-rotate__word.is-out { animation: nv-word-out 320ms var(--ease, ease) both; }
+.nv-rotate__word.is-in { animation: nv-word-in 420ms var(--ease, ease) both; }
+@keyframes nv-word-out { to { opacity: 0; transform: translateY(-0.45em); } }
+@keyframes nv-word-in { from { opacity: 0; transform: translateY(0.45em); } }
+@media (max-width: 639px) { .nv-rotate__word { white-space: normal; } }
+
+.nv-hero .hero__stage.nv-stage { margin-top: var(--s-7); margin-bottom: calc(0px - var(--hpadb, 64px)); min-height: 0; flex: 1 1 0;
+  border-radius: var(--r-lg) var(--r-lg) 0 0; overflow: hidden; display: grid; place-items: start center;
+  padding: var(--s-7) var(--s-7) 0; border: 1px solid var(--line); border-bottom: 0;
+  background:
+    radial-gradient(70% 90% at 50% 0%, color-mix(in oklab, var(--nv-glow) 26%, transparent), transparent 70%),
+    linear-gradient(to bottom, color-mix(in oklab, var(--surface) 80%, var(--bg)), var(--bg)); }
+.nv-flow { margin: 0; width: min(100%, 1080px); padding: var(--s-6); border-radius: var(--r-md) var(--r-md) 0 0;
+  background: color-mix(in oklab, var(--bg) 82%, black); border: 1px solid var(--line-strong); border-bottom: 0;
+  box-shadow: 0 -1px 0 color-mix(in oklab, white 6%, transparent) inset, 0 24px 64px color-mix(in srgb, var(--p-shade) 50%, transparent); }
+.nv-flow__top { display: flex; justify-content: space-between; align-items: center; gap: var(--s-4); color: var(--muted); font-size: var(--t-small);
+  padding-bottom: var(--s-5); margin-bottom: var(--s-5); border-bottom: 1px solid var(--line); }
+.nv-flow__steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-4); }
+.nv-flow__step { display: grid; align-content: start; gap: var(--s-2); padding: var(--s-5); border-radius: var(--r-sm, 8px);
+  background: var(--surface); border: 1px solid var(--line); font-size: var(--t-small); transition: opacity 400ms ease, border-color 400ms ease, transform 400ms ease; }
+.nv-flow__step b { font-weight: 500; font-size: var(--t-body); color: var(--ink); }
+.nv-flow__step span:not(.nv-flow__icon) { color: var(--muted); line-height: 1.45; }
+.nv-flow__icon { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 8px; margin-bottom: var(--s-2);
+  color: var(--accent); background: color-mix(in oklab, var(--accent) 12%, transparent); border: 1px solid color-mix(in oklab, var(--accent) 30%, transparent); }
+.nv-flow__bar { height: 2px; margin-top: var(--s-5); border-radius: 2px; background: var(--line); overflow: hidden; }
+.nv-flow__bar i { display: block; height: 100%; width: 100%; background: var(--accent); transform-origin: left center; }
+[dir="rtl"] .nv-flow__bar i { transform-origin: right center; }
+/* nv-hero.js steps through the flow (html.nv-flow-live); without it, or under reduced motion, every step shows done */
+html.nv-flow-live .nv-flow__step { opacity: .38; }
+html.nv-flow-live .nv-flow__step.is-on { opacity: 1; border-color: color-mix(in oklab, var(--accent) 45%, transparent); }
+html.nv-flow-live .nv-flow__step.is-now { transform: translateY(-4px); }
+html.nv-flow-live .nv-flow__bar i { transform: scaleX(var(--nv-p, 0)); transition: transform 600ms cubic-bezier(.2, .7, .2, 1); }
+@media (max-width: 1023px) {
+  .nv-flow__steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nv-hero .hero__stage.nv-stage { padding: var(--s-6) var(--s-6) 0; }
+}
+@media (max-width: 639px) {
+  .nv-hero h1 { font-size: clamp(30px, 9vw, 40px); line-height: 1.06; max-width: none; }
+  .nv-hero .hero__stage.nv-stage { padding: var(--s-5) var(--s-5) 0; margin-bottom: calc(0px - var(--hpadb, 24px)); min-height: 180px;
+    aspect-ratio: auto; flex: 1 1 0; }
+  .nv-flow { padding: var(--s-5); }
+  .nv-flow__steps { grid-template-columns: minmax(0, 1fr); gap: var(--s-2); }
+  .nv-flow__step { grid-template-columns: 32px minmax(0, 1fr); column-gap: var(--s-3); padding: var(--s-3) var(--s-4); }
+  .nv-flow__step .nv-flow__icon { grid-row: span 2; width: 32px; height: 32px; margin: 0; }
+  .nv-flow__step b { font-size: var(--t-small); }
+  .nv-flow__step span:not(.nv-flow__icon) { font-size: 13px; }
+}
+@media (max-width: 379px) { .nv-hero .btn--secondary { display: none; } }
+
+/* ---------------------------------------------------------------- cards: practices, services, case studies.
+   The whole card is the link (the heading's link stretches over it); hover lifts 2px on pointers only. */
+.nv-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--card-gap, 16px); margin-top: var(--s-8); }
+.nv-cards--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.nv-card { position: relative; display: flex; flex-direction: column; gap: var(--s-3); padding: var(--s-6); border-radius: var(--r-md);
+  background: var(--surface); border: 1px solid var(--line); transition: transform 240ms ease, border-color 240ms ease; }
+.nv-card--lead { border-color: color-mix(in oklab, var(--accent) 40%, transparent);
+  background: linear-gradient(to bottom, color-mix(in oklab, var(--nv-glow) 12%, var(--surface)), var(--surface) 60%); }
+.nv-card__label { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-3); margin: 0; color: var(--muted); font-size: var(--t-small); }
+.nv-card h3, .nv-card__title { margin: 0; font-size: var(--t-h3); line-height: 1.2; font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); }
+.nv-card h3 a { color: inherit; text-decoration: none; }
+.nv-card h3 a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.nv-card h3 a:focus-visible { outline: none; }
+.nv-card:has(h3 a:focus-visible) { outline: 2px solid var(--action); outline-offset: 3px; }
+.nv-card__body { margin: 0; color: var(--muted); }
+.nv-card__list { list-style: none; margin: auto 0 0; padding: var(--s-4) 0 0; border-top: 1px solid var(--line); display: grid; gap: var(--s-1); }
+.nv-card__list a { position: relative; z-index: 1; color: var(--ink); text-decoration: none; display: inline-block; padding: var(--s-1) 0; }
+.nv-card__list a::before { content: "→ "; color: var(--accent); }
+[dir="rtl"] .nv-card__list a::before { content: "← "; }
+@media (hover: hover) { .nv-card__list a:hover { text-decoration: underline; text-underline-offset: 4px; } }
+.nv-card--photo { padding: 0 0 var(--s-6); overflow: hidden; }
+.nv-card--photo > :not(.nv-card__media) { margin-inline: var(--s-6); }
+.nv-card__media { aspect-ratio: 16 / 10; overflow: hidden; margin-bottom: var(--s-2); }
+.nv-card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 600ms ease; }
+.nv-card__more { margin-top: auto; padding-top: var(--s-2); color: var(--accent); font-weight: 500; font-size: var(--t-small); }
+@media (hover: hover) {
+  .nv-card:hover { transform: translateY(-2px); border-color: var(--line-strong); }
+  .nv-card--photo:hover .nv-card__media img { transform: scale(1.03); }
+}
+@media (max-width: 1023px) { .nv-cards, .nv-cards--two { grid-template-columns: minmax(0, 1fr); } .nv-card--photo .nv-card__media { aspect-ratio: 21 / 9; } }
+@media (max-width: 639px) { .nv-cards { margin-top: var(--s-6); } .nv-card { padding: var(--s-5); } .nv-card--photo { padding: 0 0 var(--s-5); }
+  .nv-card--photo > :not(.nv-card__media) { margin-inline: var(--s-5); } }
+.nv-all { margin-top: var(--s-6); }
+
+/* ---------------------------------------------------------------- photographs */
+.nv-photo { border-radius: var(--r-lg); overflow: hidden; background: var(--surface); }
+.nv-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.nv-photo--wide { aspect-ratio: 16 / 9; margin-bottom: var(--s-2); }
+.nv-photo--small { aspect-ratio: 16 / 10; margin-top: var(--s-7); }
+.nv-service-hero .hero__media.nv-photo { min-height: 0; }
+.nv-service-hero .hero__media.nv-photo img { position: absolute; inset: 0; }
+.nv-service-hero .hero__media { position: relative; }
+.develop { margin: 0; border-radius: var(--r-lg); overflow: hidden; height: min(560px, var(--ly-fit, 560px)); }
+.develop > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 1023px) { .develop { height: auto; aspect-ratio: 4 / 3; margin-top: var(--s-7); } }
+@media (max-width: 639px) { .nv-photo--small { display: none; } }
+
+/* ---------------------------------------------------------------- facts, checks, steps */
+.nv-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5) var(--s-6); margin: var(--s-7) 0 0; }
+.nv-facts dt { color: var(--muted); font-size: var(--t-small); }
+.nv-facts dd { margin: var(--s-1) 0 0; font-weight: 500; }
+.nv-checks { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-3); }
+.nv-checks li { position: relative; padding: var(--s-4) var(--s-5); padding-inline-start: calc(var(--s-5) + 28px); border-radius: var(--r-md);
+  background: var(--bg); border: 1px solid var(--line); }
+.nv-checks li::before { content: ""; position: absolute; inset-inline-start: var(--s-5); top: calc(var(--s-4) + 0.35em); width: 14px; height: 8px;
+  border-inline-start: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: rotate(-45deg); }
+[dir="rtl"] .nv-checks li::before { transform: rotate(45deg); }
+.nv-steps { counter-reset: nv-step; }
+.nv-steps > li { counter-increment: nv-step; }
+.nv-steps .rows__name { position: relative; padding-inline-start: 40px; }
+.nv-steps .rows__name::before { content: counter(nv-step, decimal-leading-zero); position: absolute; inset-inline-start: 0; top: 0.1em;
+  font: 500 13px/1.6 var(--font-mono); color: var(--accent); }
+
+/* ---------------------------------------------------------------- pricing tag (docked at the head's foot) */
+main > section > .wrap.grid:has(> * > .nv-tag) { align-content: stretch; }
+main > section > .wrap.grid > :has(> .nv-tag) { align-self: stretch; display: flex; flex-direction: column; }
+.nv-tag { margin: auto 0 0; padding-top: var(--s-8); display: grid; gap: var(--s-2); }
+.nv-tag b { font: var(--display-weight) clamp(48px, 5.6vw, 88px)/1 var(--font-display); letter-spacing: var(--display-tracking-xl); color: var(--ink); }
+.nv-tag span { color: var(--muted); }
+@media (max-width: 639px) { .nv-tag { display: none; } .faq > .faq__item.nv-wide { display: none; } }
+
+/* ---------------------------------------------------------------- closing band: the action and its risk-reducer */
+.nv-cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4) var(--s-6); }
+.nv-cta p { margin: 0; color: var(--muted); max-width: 34ch; }
+@media (min-width: 640px) { .nv-cta .btn { flex: none; width: auto; } }
+
+/* ---------------------------------------------------------------- proof (renders only once lib/proof.ts is filled) */
+.nv-logos { list-style: none; margin: var(--s-7) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-6) var(--s-8); align-items: center; }
+.nv-logos img { height: 28px; width: auto; filter: grayscale(1) brightness(1.6); opacity: .8; }
+.nv-quotes { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--card-gap, 16px); margin-top: var(--s-7); }
+.nv-quote { margin: 0; padding: var(--s-6); border-radius: var(--r-md); background: var(--surface); border: 1px solid var(--line); }
+.nv-quote blockquote { margin: 0 0 var(--s-5); font-size: var(--t-lead, 20px); line-height: 1.45; }
+.nv-quote figcaption span { display: block; color: var(--muted); font-size: var(--t-small); }
+
+/* ---------------------------------------------------------------- Hairline figures, on the dark ground */
+.nv-figure {
+  --hairline-plate: var(--bg); --hairline-hi: var(--accent); --hairline-edge: var(--ink);
+  --hairline-mid: var(--muted); --hairline-lo: color-mix(in oklab, var(--ink) 22%, var(--bg)); --hairline-stroke: 1;
+  max-width: 440px; margin-top: var(--s-7);
+}
+@media (max-width: 639px) { .nv-figure--wide { display: none; } }
+
+/* ---------------------------------------------------------------- phones: compact tools grid */
+@media (max-width: 639px) {
+  #tools .ic-grid--cols-4 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #tools .ic-cell { padding: 14px; gap: 10px; }
+  #tools .ic-cell__name { font-size: var(--t-small, 14px); }
+  #tools .ic-cell__meta { display: none; }
+  #tools .ic-tile--wide { width: 100%; max-width: 100%; }
+}
+@media (max-width: 379px) { .hero--statement h1 { font-size: 30px; } }
+
+/* ---------------------------------------------------------------- right to left (Arabic): the kit is mostly logical
+   properties; these are the few places that read direction from a physical side or an arrow */
+[dir="rtl"] .link::after { content: "\2190"; }
+.m-arrow--rtl .m-arrow__stem { transform-origin: 11px 50%; }
+:is(a, button):focus-visible > .m-arrow--rtl .m-arrow__head { transform: translateX(-3px); }
+@media (hover: hover) and (pointer: fine) { :is(a, button):hover > .m-arrow--rtl .m-arrow__head { transform: translateX(-3px); } }
+@media (hover: hover) and (pointer: fine) { [dir="rtl"] .link:hover::after { transform: translateX(-3px); } }
+[dir="rtl"] .hero h1, [dir="rtl"] h2, [dir="rtl"] h3 { line-height: 1.3; }
+[dir="rtl"] .nv-hero h1 { line-height: 1.25; }
+[dir="rtl"] .ic-cell__meta { text-align: start; }
+
+/* ---------------------------------------------------------------- rows reveal on scroll (public/assets/nv-reveal.js
+   adds the classes, so nothing is hidden without scripting) */
+.nv-rv { opacity: 0; transform: translateY(8px); }
+.nv-rv.is-in { opacity: 1; transform: none; transition: opacity 480ms ease-out, transform 480ms cubic-bezier(.2, .7, .2, 1);
+  transition-delay: calc(var(--nv-i, 0) * 70ms); }
+@media (prefers-reduced-motion: reduce) {
+  .nv-rv { opacity: 1; transform: none; }
+  .nv-rotate__word { animation: none !important; }
+  .nv-card, .nv-card__media img, .nv-flow__step { transition: none; }
+}
+
+/* ---------------------------------------------------------------- section height: content, not a full screen.
+   The kit makes every section exactly one screen tall; on this site's short, text-led sections that left half-empty
+   bands, so sections take their content's height with the kit's own top and bottom padding (the hero keeps its
+   one-screen height). A deliberate departure from the kit, recorded in CLAUDE.md. */
+main > :is(section, .section):not(.hero, .section--hero), footer.closing { height: auto !important; min-height: 0 !important; }
+main > :is(section, .section):not(.hero, .section--hero) > :is(.wrap, .container), footer.closing > .wrap { height: auto !important; flex: 0 0 auto; }
+main > section > .wrap.grid:has(> * > .nv-tag) { align-content: start; }
+.nv-tag { margin: 0; padding-top: var(--s-7); }
+/* the kit's credits toggle adds an English "Credits" after the summary: the summary already names it, in either language */
+.credits > summary::after { content: none; }
+.credits > summary { cursor: pointer; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+/* phones: the bar holds the logo and the menu button only (the action is in the menu sheet and the foot bar) */
+@media (max-width: 639px) { .nav:not(.is-open) .nav__actions { display: none; } .nav:not(.is-open) .nav__toggle { margin-inline-start: auto; } }
+@media (max-width: 1023px) { .nav .nav__toggle { margin-inline-start: auto; } [dir="rtl"] .nav .nav__toggle { margin-left: 0 !important; } }
