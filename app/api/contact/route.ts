@@ -5,7 +5,11 @@ const clean = (v: unknown, max = 2000) => (typeof v === "string" ? v.trim().slic
 export async function POST(req: Request) {
   let body: Record<string, unknown>;
   try {
-    body = await req.json();
+    // The site's form posts FormData (system.js); JSON is accepted too, for other clients.
+    const type = req.headers.get("content-type") ?? "";
+    body = type.includes("application/json")
+      ? await req.json()
+      : Object.fromEntries((await req.formData()).entries());
   } catch {
     return NextResponse.json({ error: "Invalid request." }, { status: 400 });
   }

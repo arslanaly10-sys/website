@@ -1,0 +1,3 @@
+[
+  {"check": "no-visual", "target": "section#start", "reason": "The booking form is this section's subject: sections.md allows a picture-less booking form once a page, and the form sits on its own card beside the steps of what happens next."}
+]

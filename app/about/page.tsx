@@ -1,49 +1,75 @@
 import type { Metadata } from "next";
+import { ActionBar, Arrow, Closing, MAIN_ACTION, Nav } from "@/components/Kit";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "Northvane is one senior team across sales, AI automation and custom software, accountable for outcomes.",
-  alternates: { canonical: "/about" },
+  description: "Northvane is one senior team across lead generation, AI automation and custom software for B2B companies.",
 };
 
 export default function About() {
   return (
     <>
-      <section className="phero band">
-        <div className="wrap">
-          <div>
-            <span className="k">About Northvane</span>
-            <h1>Senior people, accountable for outcomes</h1>
-            <p className="lede">We started Northvane because growing companies were stuck coordinating three vendors for one goal: more revenue with less manual work. So we built one team that covers all three.</p>
+      <Nav base="/" current="about" />
+      <main id="top">
+        <section className="hero hero--statement" data-enter aria-labelledby="hero-h">
+          <div className="wrap">
+            <div className="hero-text hero__in">
+              <div>
+                <h1 id="hero-h">One senior team for sales, automation and software</h1>
+                <p className="hero__lead">
+                  Growing B2B companies often hire three vendors for one goal: more revenue with less manual work. Northvane puts lead
+                  generation, AI automation and software under one plan, one weekly report and one invoice.
+                </p>
+                <div className="btn-row">
+                  <a className="btn btn--primary" href="/#start">{MAIN_ACTION}<Arrow /></a>
+                  <a className="btn btn--secondary" href="#principles">See how we work</a>
+                </div>
+              </div>
+              <dl className="hero__facts">
+                <div><dt>Practices</dt><dd>Growth, AI and automation, software</dd></div>
+                <div><dt>Markets</dt><dd>North America, Europe, GCC</dd></div>
+                <div><dt>Languages</dt><dd>English and Arabic</dd></div>
+                <div><dt>First step</dt><dd>A fixed-price sprint</dd></div>
+              </dl>
+            </div>
           </div>
-          <div className="outs">
-            <div>One team across sales, AI and software</div>
-            <div>Fixed-scope first steps</div>
-            <div>Clients in North America, Europe and the GCC</div>
+        </section>
+
+        <section className="section" id="principles" aria-labelledby="principles-h">
+          <div className="wrap grid grid--top">
+            <div className="span-5">
+              <div className="section-head">
+                <h2 id="principles-h">Four working rules</h2>
+                <p>They shape every engagement, from a 30-day pipeline sprint to a year-long product build.</p>
+              </div>
+            </div>
+            <ul className="rows span-6 start-7">
+              <li><span className="rows__name">The people who scope it do the work<small>The senior people on the audit call are the people on your project.</small></span></li>
+              <li><span className="rows__name">One number agreed first<small>Meetings booked, hours saved or a launch date, reported every week.</small></span></li>
+              <li><span className="rows__name">Small first, then scale<small>Every engagement starts with a fixed-price sprint, so budgets grow only after results.</small></span></li>
+              <li><span className="rows__name">Your systems, your data<small>We build in your accounts, document everything and hand over cleanly.</small></span></li>
+            </ul>
           </div>
-        </div>
-      </section>
-      <section className="band">
-        <div className="wrap">
-          <div className="head"><h2>How we work</h2><p>Four principles that shape every engagement, from a 30-day pipeline sprint to a year-long product build.</p></div>
-          <div className="why">
-            <div><b>Senior people only</b><p>The people who scope your project are the people who do the work. No bait-and-switch to junior teams.</p></div>
-            <div><b>Outcomes before output</b><p>We agree on the measure first, such as meetings booked, hours saved or a launch date, and report against it every week.</p></div>
-            <div><b>Small first, then scale</b><p>Every relationship starts with a fixed-scope sprint, so trust is earned before budgets grow.</p></div>
-            <div><b>Your systems, your data</b><p>We build in your accounts and tools, document everything, and hand over cleanly. You are never locked in.</p></div>
+        </section>
+
+        <section className="section ground-surface" id="one-team" aria-labelledby="one-team-h">
+          <div className="wrap grid grid--top">
+            <div className="span-5">
+              <div className="section-head">
+                <h2 id="one-team-h">Why the three practices sit in one team</h2>
+                <p>Each one hands work to the next without a new agency, brief or contract.</p>
+              </div>
+            </div>
+            <ul className="rows span-6 start-7">
+              <li><span className="rows__name">Leads turn into automation work<small>When outbound finds buyers, the same team automates qualification, follow-up and CRM hygiene.</small></span></li>
+              <li><span className="rows__name">Automation grows into product<small>When a workflow outgrows Zapier or n8n, our engineers turn it into software without starting over.</small></span></li>
+              <li><span className="rows__name">One plan, one report, one invoice<small>A single roadmap across revenue, operations and product, reviewed with you every month.</small></span></li>
+            </ul>
           </div>
-        </div>
-      </section>
-      <section className="band stone">
-        <div className="wrap split">
-          <h2>Why one partner for three practices</h2>
-          <div className="why" style={{ gridTemplateColumns: "minmax(0,1fr)" }}>
-            <div><b>Leads that turn into automation work</b><p>When outbound finds buyers, the same team automates qualification, follow-up and CRM hygiene, so nothing falls between agencies.</p></div>
-            <div><b>Automation that grows into product</b><p>When a workflow outgrows Zapier or n8n, our engineers turn it into proper software without starting over.</p></div>
-            <div><b>One plan, one report, one invoice</b><p>A single roadmap across revenue, operations and product, reviewed with you every month.</p></div>
-          </div>
-        </div>
-      </section>
+        </section>
+      </main>
+      <Closing base="/" />
+      <ActionBar base="/" />
     </>
   );
 }

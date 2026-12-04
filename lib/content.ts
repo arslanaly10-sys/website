@@ -24,7 +24,6 @@ export const site = {
   name: "Northvane",
   url: process.env.NEXT_PUBLIC_SITE_URL ??
     (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000"),
-  email: "hello@northvane.com",
   tagline: "Pipeline, automation and software for growing companies.",
 };
 
@@ -36,7 +35,7 @@ export const practices: Practice[] = [
     title: "Growth: lead generation, outbound and appointment setting",
     description:
       "Outbound lead generation, appointment setting, inbound marketing and CRM operations run by a senior growth team.",
-    heading: "Qualified meetings with the buyers you actually want",
+    heading: "Qualified sales meetings with your target accounts",
     lede: "Outbound, inbound and appointment setting run by a senior growth team. We build your lists, write your messaging, run your campaigns and put qualified meetings in your calendar.",
     outcomes: [
       "Defined ideal customer profile and target accounts",
@@ -50,11 +49,11 @@ export const practices: Practice[] = [
       "CRM and pipeline operations",
     ],
     services: [
-      ["Outbound lead generation", "Ideal customer profile work, verified lists, and email plus LinkedIn sequences, with deliverability set up properly from day one."],
+      ["Outbound lead generation", "Ideal customer profile work, verified lists, and email plus LinkedIn sequences, with domains and deliverability set up before the first send."],
       ["Appointment setting", "SDR-as-a-service: we qualify replies and book meetings straight into your sales team's calendar."],
       ["Inbound and SEO", "Technical SEO, content that ranks for buying-intent searches, and landing pages built to convert."],
-      ["Paid media", "Google, LinkedIn and Meta campaigns tied to pipeline, not just clicks."],
-      ["CRM and pipeline ops", "HubSpot setup, lead scoring, routing and dashboards your team will actually use."],
+      ["Paid media", "Google, LinkedIn and Meta campaigns measured by the pipeline they create."],
+      ["CRM and pipeline ops", "HubSpot setup, lead scoring, routing and dashboards built around your sales stages."],
       ["Business development", "Account-based campaigns, partnerships and sales collateral for strategic deals."],
     ],
     offers: [
@@ -123,7 +122,7 @@ export const practices: Practice[] = [
   },
   {
     slug: "software",
-    label: "Custom Software",
+    label: "Custom software",
     nav: "Software",
     title: "Custom Software: product design, web, mobile and agentic AI",
     description:
@@ -146,7 +145,7 @@ export const practices: Practice[] = [
       ["UI/UX design", "Product design and design systems that make complex software simple to use."],
       ["Web and SaaS platforms", "Scalable web applications, client portals and SaaS products built on modern stacks."],
       ["Mobile apps", "Cross-platform iOS and Android apps with React Native or Flutter."],
-      ["Agentic AI systems", "LLM-powered features, AI agents and retrieval systems built properly into your product."],
+      ["Agentic AI systems", "LLM-powered features, AI agents and retrieval systems built into your product."],
       ["Digital transformation", "Modernising legacy systems, moving to the cloud, and digitising manual processes end to end."],
     ],
     offers: [
@@ -164,7 +163,7 @@ export const practices: Practice[] = [
     faq: [
       ["Do we own the code?", "Yes. All code, designs and infrastructure live in your accounts from day one."],
       ["Can you join our existing team?", "Yes. Dedicated teams can work inside your process, tools and sprint rhythm."],
-      ["How do you estimate?", "Every build starts with a discovery sprint, so the estimate is based on a defined scope, not a guess."],
+      ["How do you estimate?", "Every build starts with a discovery sprint, so the estimate is based on a defined scope."],
     ],
   },
 ];

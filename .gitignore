@@ -5,3 +5,9 @@ node_modules
 next-env.d.ts
 *.tsbuildinfo
 .vercel
+
+# tasteskill working files (Chrome profiles, screenshots, check output)
+.taste-skill/chrome-*
+.taste-skill/shots/
+.taste-skill/check.txt
+.taste-skill/gate/

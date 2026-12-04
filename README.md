@@ -13,9 +13,13 @@ npm run dev
 ## Structure
 
 - `lib/content.ts`: all practice copy, offers, FAQs and industries (edit this file to change text)
-- `app/`: pages (`/`, `/growth`, `/ai-automation`, `/software`, `/about`, `/contact`), plus the sitemap and robots files
-- `app/api/contact/route.ts`: the contact form endpoint
-- `components/`: header, footer, the hero console illustration, the contact form and shared blocks
+- `app/`: pages (`/`, `/growth`, `/ai-automation`, `/software`, `/about`, `/privacy`), plus the sitemap and robots files; `/contact` redirects to the audit form on the home page
+- `app/api/contact/route.ts`: the audit form endpoint (accepts form data or JSON)
+- `components/Kit.tsx`: the nav, the closing footer and the phone action bar shared by every page
+- `components/ContactForm.tsx`, `components/PracticePage.tsx`: the audit form and the practice page template
+- `public/assets/`: the design system from the taste-skill kit (`system.css`, `system.js`, motion, layout, the picture-develops moment), the tool logos and the photographs
+
+The design was dealt by the taste-skill: Host Grotesk on the Cobalt palette, a split hero, a centred nav, a dark closing footer and one moment (the notebook photograph develops as it comes on screen). Every photograph is a licensed stand-in from Wikimedia Commons until your own are shot.
 
 ## Environment variables
 

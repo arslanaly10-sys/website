@@ -1,0 +1,50 @@
+{
+ "palettes": [],
+ "types": [],
+ "dealt": [
+  "instrument-serif",
+  "host",
+  "zilla"
+ ],
+ "moments": [
+  {
+   "id": "picture-develops",
+   "at": "2026-12-04T09:51:52.348Z",
+   "seed": "b2f7a477"
+  }
+ ],
+ "photos": [
+  {
+   "trade": "studio",
+   "draft": true,
+   "lead": "c826",
+   "ids": [
+    "c826",
+    "d88",
+    "c823",
+    "c734"
+   ],
+   "sections": [
+    "hero",
+    "desk",
+    "detail"
+   ],
+   "seed": "85b1pt",
+   "at": "2026-12-04T09:52:03.524Z"
+  },
+  {
+   "trade": "office",
+   "lead": null,
+   "ids": [
+    "d183"
+   ],
+   "sections": [
+    "desk",
+    "desk",
+    "texture"
+   ],
+   "seed": "0ifer5",
+   "at": "2026-12-04T09:52:03.628Z"
+  }
+ ]
+}

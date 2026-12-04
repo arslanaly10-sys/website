@@ -1,104 +1,254 @@
-import Link from "next/link";
-import Console from "@/components/Console";
-import Faq from "@/components/Faq";
-import OfferCard from "@/components/OfferCard";
-import { homeFaq, industries, practices } from "@/lib/content";
+import { ActionBar, Arrow, Closing, MAIN_ACTION, Nav } from "@/components/Kit";
+import ContactForm from "@/components/ContactForm";
+import { homeFaq, getPractice } from "@/lib/content";
+
+/* type: service
+   deal: hero split, nav-centre, close-type, footer-dark, rhythm surface-pairs, buttons solid, mark: the client's N
+   moments: picture-develops in #process
+   screens at 1440x900: hero 1, services 1, process 1, pricing 1, tools 1, questions 1, start 1, closing 1 */
+
+const tools: [file: string, name: string, use: string, shape?: string][] = [
+  ["hubspot", "HubSpot", "CRM and pipeline", "ic-wide"],
+  ["linkedin", "LinkedIn", "Outbound and ads"],
+  ["twilio", "Twilio", "Voice agents"],
+  ["whatsapp", "WhatsApp", "Chat assistants"],
+  ["n8n", "n8n", "Workflows", "ic-wide"],
+  ["zapier", "Zapier", "Workflows", "ic-wide"],
+  ["openai", "OpenAI", "Language models", "ic-ink"],
+  ["anthropic", "Claude", "Language models", "ic-land ic-ink"],
+  ["python", "Python", "Agents and data"],
+  ["react", "React", "Web and mobile apps"],
+  ["nextjs", "Next.js", "Web platforms"],
+  ["aws", "AWS", "Cloud hosting", "ic-land"],
+];
+
+const lines = [
+  "Outbound, appointment setting, SEO and paid media",
+  "AI agents, voice and chat assistants, workflow automation",
+  "Product design, web and mobile apps, agentic AI",
+];
+
+const faq = [
+  ...homeFaq,
+  getPractice("ai-automation").faq[0],
+  getPractice("software").faq[0],
+];
 
 export default function Home() {
+  const growth = getPractice("growth");
+  const ai = getPractice("ai-automation");
+  const sw = getPractice("software");
   return (
     <>
-      <section className="hero band">
-        <div className="wrap">
-          <div className="heroTop">
-            <div>
-              <h1>Pipeline, automation and software. One senior team.</h1>
-              <p className="lede">Northvane finds your buyers, automates the work behind them, and builds the software that scales it, for growing companies across North America, Europe and the Gulf.</p>
-              <div className="heroAct">
-                <Link className="cta inv" href="/contact">Book a free audit</Link>
-                <Link className="cta ghost" href="/ai-automation">See AI services</Link>
+      <Nav />
+      <main id="top">
+        <section className="hero hero--split" data-enter aria-labelledby="hero-h">
+          <div className="wrap">
+            <div className="hero-text grid hero__grid">
+              <div className="hero__text span-5">
+                <p className="hero__kicker"><span className="dot" aria-hidden="true" />Free 30-minute audit call</p>
+                <h1 id="hero-h">B2B sales leads, AI agents and software</h1>
+                <p className="hero__lead">
+                  One senior team books your sales meetings, builds AI agents for repetitive work and ships custom software, starting with a fixed-price sprint.
+                </p>
+                <div className="btn-row">
+                  <a className="btn btn--primary" href="#start">{MAIN_ACTION}<Arrow /></a>
+                  <a className="btn btn--secondary" href="#services">See the services</a>
+                </div>
+              </div>
+              <div className="hero__media span-6 start-7">
+                <img
+                  src="/assets/img/photo-c826.webp"
+                  srcSet="/assets/img/photo-c826-500.webp 500w, /assets/img/photo-c826-960.webp 960w, /assets/img/photo-c826-1280.webp 1280w, /assets/img/photo-c826.webp 1920w"
+                  sizes="(max-width: 1023px) 100vw, 50vw"
+                  width={1920}
+                  height={1444}
+                  alt="Curved sheets of paper lit in teal and mint against a black background"
+                  fetchPriority="high"
+                  decoding="async"
+                  data-source="library-057"
+                  data-subject="texture"
+                />
+                <div className="ly-float">
+                  <div className="ly-float__row"><span>First step</span><span>2 weeks</span></div>
+                  <div className="ly-float__title">AI readiness audit, fixed price</div>
+                </div>
               </div>
             </div>
-            <div className="facts">
-              <div><b>Growth</b>Outbound, inbound and appointment setting</div>
-              <div><b>AI &amp; Automation</b>Agents, voice, chat and workflow automation</div>
-              <div><b>Software</b>Product design, custom platforms, agentic AI</div>
+          </div>
+        </section>
+
+        <section className="section" id="services" aria-labelledby="services-h">
+          <div className="wrap">
+            <div className="grid grid--top">
+              <div className="span-5">
+                <div className="section-head">
+                  <h2 id="services-h">Services for sales, operations and product</h2>
+                  <p>One plan and one weekly report across all three.</p>
+                </div>
+                <ul className="rows">
+                  {[growth, ai, sw].map((p, i) => (
+                    <li key={p.slug}>
+                      <span className="rows__name">
+                        <a className="link" href={`/${p.slug}`}>{p.label}</a>
+                        <small>{lines[i]}</small>
+                      </span>
+                      <span className="rows__value">{["30-day sprint", "2-week audit", "2 to 3 week sprint"][i]}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="frame frame--photo frame--split span-6 start-7">
+                <img
+                  className="frame__img"
+                  src="/assets/img/photo-c823.webp"
+                  srcSet="/assets/img/photo-c823-500.webp 500w, /assets/img/photo-c823-960.webp 960w, /assets/img/photo-c823.webp 1280w"
+                  sizes="(max-width: 1023px) 100vw, 50vw"
+                  width={1280}
+                  height={1839}
+                  alt="Sheets of pale grey-green card scattered at angles, seen from above"
+                  loading="lazy"
+                  decoding="async"
+                  data-source="library-057"
+                  data-subject="texture"
+                />
+              </div>
             </div>
           </div>
-          <Console />
-        </div>
-      </section>
+        </section>
 
-      <section className="band">
-        <div className="wrap">
-          <div className="head">
-            <h2>Three practices, one accountable partner</h2>
-            <p>Most companies hire an agency for leads, another for automation and a third for software, then spend months making them work together. We run all three as one team, with one plan and one point of contact.</p>
+        <section className="section ground-surface" id="process" aria-labelledby="process-h">
+          <div className="wrap grid grid--top">
+            <div className="span-5">
+              <div className="section-head">
+                <h2 id="process-h">How an engagement runs, in 4 steps</h2>
+                <p>The same order for outbound, automation and software work.</p>
+              </div>
+              <ul className="rows">
+                <li><span className="rows__name">Audit<small>A 30-minute call, then a written list of the three changes worth making first.</small></span><span className="rows__value">Free</span></li>
+                <li><span className="rows__name">Sprint<small>A fixed-price first step: a pipeline sprint, an AI audit or a discovery sprint.</small></span><span className="rows__value">2 to 4 weeks</span></li>
+                <li><span className="rows__name">Build<small>Work happens in your HubSpot, your automation accounts and your cloud, with a demo every two weeks.</small></span><span className="rows__value">Your accounts</span></li>
+                <li><span className="rows__name">Run<small>A monthly retainer or a dedicated team, reported against the number agreed in the sprint.</small></span><span className="rows__value">Monthly</span></li>
+              </ul>
+            </div>
+            <figure className="develop span-6 start-7" data-moment="picture-develops">
+              <img
+                src="/assets/img/photo-d183.webp"
+                srcSet="/assets/img/photo-d183-500.webp 500w, /assets/img/photo-d183-960.webp 960w, /assets/img/photo-d183.webp 1280w"
+                sizes="(max-width: 1023px) 100vw, 50vw"
+                width={1280}
+                height={853}
+                alt="An open blank notebook with a ribbon marker and a pencil on a dark wooden table"
+                loading="lazy"
+                decoding="async"
+                data-source="library-057"
+                data-subject="desk"
+              />
+            </figure>
           </div>
-          <div className="prac">
-            {practices.map((p) => (
-              <Link className="pc" href={`/${p.slug}`} key={p.slug}>
-                <span className="k">{p.label}</span>
-                <h3>{p.heading}</h3>
-                <ul>{p.short.map((s) => <li key={s}>{s}</li>)}</ul>
-                <span className="go">Explore {p.nav} →</span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
+        </section>
 
-      <section className="band sec">
-        <div className="wrap">
-          <div className="head">
-            <h2>How an engagement runs</h2>
-            <p>Every engagement starts small and fixed in scope, so you see the plan and the people before you commit to anything larger.</p>
-          </div>
-          <div className="steps">
-            <div className="step"><small>Week 1</small><b>Audit</b><p>A free 30-minute call, then a short review of your pipeline, workflows and systems.</p></div>
-            <div className="step"><small>Weeks 2–4</small><b>Sprint</b><p>A fixed-scope, fixed-price first project: a campaign, an automation or a product discovery.</p></div>
-            <div className="step"><small>Month 2+</small><b>Build</b><p>We scale what works: more channels, more automations, or a full product build.</p></div>
-            <div className="step"><small>Ongoing</small><b>Run &amp; improve</b><p>A monthly retainer covering reporting, tuning and new work, all under one contract.</p></div>
-          </div>
-        </div>
-      </section>
 
-      <section className="band stone">
-        <div className="wrap">
-          <div className="head">
-            <h2>Start with a fixed-scope first step</h2>
-            <p>Three ways in, one for each practice. Each ends with a clear result and a recommendation, whether or not you continue with us.</p>
+        <section className="section ground-surface" id="tools" aria-labelledby="tools-h">
+          <div className="wrap">
+            <div className="section-head">
+              <h2 id="tools-h">Built in the tools your team already uses</h2>
+              <p>We work inside your own accounts, so every lead, workflow and line of code stays yours when the engagement ends.</p>
+            </div>
+            <div className="ic-grid ic-grid--mosaic ic-grid--cols-4">
+              {tools.map(([file, name, use, shape]) => (
+                <div className="ic-cell" key={file}>
+                  <span className={`ic-tile ic-tile--48${shape?.includes("ic-wide") ? " ic-tile--wide" : ""}`}>
+                    <img className={`ic ic-40 ${shape ?? ""}`} src={`/assets/icons/${file}.svg`} alt={`${name} logo`} width={40} height={40} loading="lazy" />
+                  </span>
+                  <div>
+                    <div className="ic-cell__name">{name}</div>
+                    <div className="ic-cell__meta">{use}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
-          <div className="offers">{practices.map((p) => <OfferCard key={p.slug} offer={p.offers[0]} kicker={p.label} />)}</div>
-        </div>
-      </section>
+        </section>
+        <section className="section" id="pricing" aria-labelledby="pricing-h">
+          <div className="wrap">
+            <div className="grid grid--top">
+              <div className="span-5">
+                <div className="section-head">
+                  <h2 id="pricing-h">First steps and ongoing work</h2>
+                  <p>Each practice opens with a fixed-price sprint. The proposal after the audit call gives the figure.</p>
+                </div>
+                <ul className="rows">
+                  {[growth, ai, sw].map((p) => (
+                    <li key={p.slug}>
+                      <span className="rows__name">{p.offers[0][0]}<small>{p.label}: {p.offers[0][3]}</small></span>
+                      <span className="rows__value">{p.offers[0][1]}</span>
+                    </li>
+                  ))}
+                  <li>
+                    <span className="rows__name">Ongoing work<small>{growth.offers[1][0]}, {ai.offers[2][0]} or a {sw.offers[2][0].toLowerCase()}, reported every month.</small></span>
+                    <span className="rows__value">Monthly</span>
+                  </li>
+                </ul>
+              </div>
+              <div className="frame frame--photo frame--split span-6 start-7">
+                <img
+                  className="frame__img"
+                  src="/assets/img/photo-c734-500.webp"
+                  width={500}
+                  height={332}
+                  alt="A round tunnel lit by a headlamp, rings of teal light receding into the dark"
+                  loading="lazy"
+                  decoding="async"
+                  data-source="library-057"
+                  data-subject="texture"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
 
-      <section className="band">
-        <div className="wrap split">
-          <div>
-            <h2>Built for the industries that run on pipeline and process</h2>
-            <p className="mute" style={{ marginTop: 16 }}>We work with B2B companies of 10 to 500 people. They usually have a proven offer and need more qualified buyers, less manual work, or better software.</p>
+        <section className="section" id="questions" aria-labelledby="questions-h">
+          <div className="wrap grid grid--top">
+            <div className="span-5">
+              <div className="section-head">
+                <h2 id="questions-h">Questions</h2>
+                <p className="muted">What buyers ask before the first call.</p>
+              </div>
+              <a className="link" href="#start">Send us your question</a>
+            </div>
+            <div className="faq span-6 start-7">
+              {faq.map(([q, a]) => (
+                <details className="faq__item" key={q} open>
+                  <summary>{q}</summary>
+                  <p>{a}</p>
+                </details>
+              ))}
+            </div>
           </div>
-          <div className="tags">{industries.map((i) => <span key={i}>{i}</span>)}</div>
-        </div>
-      </section>
+        </section>
 
-      <section className="band sec">
-        <div className="wrap">
-          <div className="head">
-            <h2>Working across three regions</h2>
-            <p>One team that covers time zones from Toronto to Riyadh, with delivery adapted to how each market buys.</p>
+        <section className="section" id="start" aria-labelledby="start-h">
+          <div className="wrap grid grid--top">
+            <div className="span-5">
+              <div className="section-head">
+                <h2 id="start-h">Your free audit call</h2>
+                <p>Tell us where you want to grow. We reply within one business day with a time for the call.</p>
+              </div>
+              <ul className="rows">
+                <li><span className="rows__name">The call<small>30 minutes on your pipeline, your manual work and the tools you run.</small></span></li>
+                <li><span className="rows__name">The summary<small>A written list of the three changes worth making first, sent after the call.</small></span></li>
+                <li><span className="rows__name">The proposal<small>A fixed-price first sprint, if there is a fit.</small></span></li>
+              </ul>
+            </div>
+            <div className="card span-6 start-7">
+              <ContactForm />
+            </div>
           </div>
-          <div className="mk">
-            <div><b>US &amp; Canada</b><p>ROI-led engagements, US working-hours overlap, and contracts in USD.</p></div>
-            <div><b>UK &amp; Europe</b><p>GDPR-aware data handling for every AI and outbound project, and EU-hosted options.</p></div>
-            <div><b>GCC</b><p>Saudi Arabia, the UAE and Qatar. Arabic and English, WhatsApp-first automation, and digital transformation in line with Vision 2030.</p></div>
-          </div>
-        </div>
-      </section>
-
-      <section className="band sec">
-        <div className="wrap split"><h2>Questions we hear first</h2><Faq items={homeFaq} /></div>
-      </section>
+        </section>
+      </main>
+      <Closing />
+      <ActionBar />
     </>
   );
 }

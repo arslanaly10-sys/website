@@ -1,43 +1,83 @@
 import type { Metadata, Viewport } from "next";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
-import CtaBand from "@/components/CtaBand";
+import Script from "next/script";
 import { site } from "@/lib/content";
-import "./globals.css";
+
+/* Design system: tasteskill (.claude/skills/design-taste-frontend), its kit copied to public/assets.
+   type service · site-kind other · palette: the client's Cobalt (start.mjs brand) · type: Host Grotesk
+   deal: hero split, nav-centre, close-type, footer-dark, rhythm surface-pairs, buttons solid, mark: the client's N
+   moment: picture-develops (#process) */
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: "Northvane: pipeline, AI automation and custom software", template: "%s | Northvane" },
+  title: { default: "Northvane: lead generation, AI automation and software for B2B teams", template: "%s | Northvane" },
   description:
-    "Northvane finds your buyers, automates the work behind them, and builds the software that scales it, for growing companies across North America, Europe and the Gulf.",
-  openGraph: { type: "website", siteName: "Northvane", locale: "en_US" },
+    "One senior team runs your outbound, builds AI agents and automations, and ships custom software, for B2B companies in North America, Europe and the Gulf.",
+  openGraph: { type: "website", siteName: "Northvane", locale: "en_US", images: ["/share.jpg"] },
   twitter: { card: "summary_large_image" },
+  other: { "site-kind": "other", "page-type": "service" },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#2f4bff",
+  themeColor: "#ffffff",
   width: "device-width",
   initialScale: 1,
+  viewportFit: "cover",
 };
+
+const palette = `:root {
+  --p-bg: #ffffff; --p-surface: #e9e6e1; --p-ink: #14171c; --p-muted: #63656a;
+  --p-accent: #2f4bff; --p-accent-ink: #ffffff; --p-action: #2f4bff; --p-action-ink: #ffffff;
+  --p-inv-bg: #14171c; --p-inv-surface: #212429; --p-inv-ink: #ffffff; --p-inv-muted: #9c9ea0;
+  --p-inv-accent: #2f4bff; --p-inv-accent-ink: #ffffff; --p-inv-action: #2f4bff; --p-inv-action-ink: #ffffff;
+  --font-display: "Host Grotesk", system-ui, sans-serif;
+  --font-text: "Host Grotesk", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.04em;
+}`;
+
+/* page CSS: only what sits inside a visual (the client's N mark, the developing photograph, the row notes) */
+const pageCss = `
+.nv-mark { width: 0.9em; height: 0.9em; margin-right: 0.3em; flex: none; color: var(--action); }
+.footer__mark .nv-mark { color: currentColor; }
+.rows .rows__name small { display: block; font-weight: 400; color: var(--muted); font-size: var(--t-small); margin-top: var(--s-1); }
+.develop { margin: 0; border-radius: var(--r-lg); overflow: hidden; height: min(560px, var(--ly-fit, 560px)); }
+.develop > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 1023px) { .develop { height: auto; aspect-ratio: 4 / 3; margin-top: var(--s-7); } }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" data-type="service" data-radius="soft" data-buttons="solid" data-motion="" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         {/* eslint-disable-next-line @next/next/no-page-custom-font */}
-        <link
-          href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap"
-          rel="stylesheet"
+        <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..700&display=swap" rel="stylesheet" />
+        <link rel="stylesheet" href="/assets/system.css" />
+        <link rel="stylesheet" href="/assets/ui/cards.css" />
+        <link rel="stylesheet" href="/assets/motion/motion.css" />
+        <link rel="stylesheet" href="/assets/layout/layout.css" />
+        <link rel="stylesheet" href="/assets/icons/icon.css" />
+        <link rel="stylesheet" href="/assets/moments/picture-develops/moment.css" />
+        <style dangerouslySetInnerHTML={{ __html: palette + pageCss }} />
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700);" +
+              "document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)",
+          }}
         />
+        <link rel="modulepreload" href="/assets/moments/moments.js" />
+        <link rel="modulepreload" href="/assets/moments/lib.js" />
+        <link rel="modulepreload" href="/assets/moments/picture-develops/moment.js" />
       </head>
-      <body>
-        <a className="skip" href="#main">Skip to content</a>
-        <Header />
-        <main id="main">{children}</main>
-        <CtaBand />
-        <Footer />
+      <body suppressHydrationWarning>
+        {children}
+        <Script type="module" src="/assets/system.js" strategy="afterInteractive" />
+        <Script type="module" src="/assets/motion/motion.js" strategy="afterInteractive" />
+        <Script type="module" src="/assets/layout/layout.js" strategy="afterInteractive" />
       </body>
     </html>
   );
