@@ -38,10 +38,10 @@ const en: Dict = {
     back: "Back to the home page",
   },
   meta: {
-    title: "Northvane | Qualified B2B sales meetings, booked for you",
+    title: "Talos | Qualified B2B sales meetings, booked for you",
     description:
-      "Northvane books sales meetings with the B2B companies you want to sell to, then automates the follow-up and builds the software your team is missing. North America, Europe and the GCC.",
-    siteName: "Northvane",
+      "Talos books sales meetings with the B2B companies you want to sell to, then automates the follow-up and builds the software your team is missing. North America, Europe and the GCC.",
+    siteName: "Talos",
   },
   home: {
     h1: "We fill your calendar with qualified buyers",
@@ -524,9 +524,9 @@ const en: Dict = {
   ],
   about: {
     title: "About",
-    description: "Northvane is a small senior team that books sales meetings for B2B companies, then automates the follow-up and builds the software they need.",
+    description: "Talos is a small senior team that books sales meetings for B2B companies, then automates the follow-up and builds the software they need.",
     h1: "One small senior team, one goal: the right customers",
-    lede: "We started Northvane because growing B2B companies kept hiring three different agencies to solve one problem. We book the meetings first. When the follow-up or the tools become the bottleneck, the same team fixes that too.",
+    lede: "We started Talos because growing B2B companies kept hiring three different agencies to solve one problem. We book the meetings first. When the follow-up or the tools become the bottleneck, the same team fixes that too.",
     facts: [["Focus", "Booked meetings first"], ["Markets", "North America, Europe, GCC"], ["Languages", "English and Arabic"], ["First step", "A fixed-price sprint"]],
     rulesH: "How we work",
     rulesP: "Four rules we hold ourselves to, whatever the project.",
@@ -548,7 +548,7 @@ const en: Dict = {
   },
   contact: {
     title: "Book a free audit call",
-    description: "Book a free 30-minute audit call with Northvane. We look at your pipeline and send you a written summary afterwards.",
+    description: "Book a free 30-minute audit call with Talos. We look at your pipeline and send you a written summary afterwards.",
     h1: "Book your free audit call",
     lede: "Tell us a little about your company. We'll reply within one business day with a time that suits you.",
     nextH: "What happens next",
@@ -579,19 +579,19 @@ const en: Dict = {
   },
   privacy: {
     title: "Privacy",
-    description: "What Northvane does with the details you send through the audit form.",
+    description: "What Talos does with the details you send through the audit form.",
     h1: "Privacy",
     p: "What happens to the details you send us.",
     items: [
       ["What we collect", "The name, work email, company and message you type into the form. The site sets no tracking cookies."],
       ["Why", "To reply to you, book the call and send the written summary afterwards."],
-      ["Who sees it", "The Northvane team, and the email and CRM tools we use to reply. We never sell it or share it for marketing."],
+      ["Who sees it", "The Talos team, and the email and CRM tools we use to reply. We never sell it or share it for marketing."],
       ["Removing it", "Ask through the form and we'll delete your details within 30 days."],
     ],
   },
   cases: {
     title: "Case studies",
-    description: "What Northvane has done for B2B companies, in their words and numbers.",
+    description: "What Talos has done for B2B companies, in their words and numbers.",
     h1: "Case studies",
     lede: "Recent work, shared with our clients' permission.",
     logosH: "Some of the companies we've worked with",

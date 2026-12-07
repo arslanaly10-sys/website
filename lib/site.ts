@@ -3,7 +3,7 @@ import ar from "./i18n/ar";
 import type { Dict, Locale, PracticeSlug, ServiceSlug } from "./i18n/types";
 
 export const site = {
-  name: "Northvane",
+  name: "Talos",
   url:
     process.env.NEXT_PUBLIC_SITE_URL ??
     (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000"),
