@@ -1,6 +1,6 @@
-# Northvane website
+# Talos website
 
-Marketing site for Northvane, a small B2B growth partner. Its one promise is "We fill your calendar with qualified
+Marketing site for Talos, a small B2B growth partner. Its one promise is "We fill your calendar with qualified
 buyers". Outreach comes first, and two supporting practices sit beside it: Automation and Software. There are three
 services in each practice, so nine in all. The site is in English and Arabic.
 Built with Next.js (App Router) and TypeScript, and deployed on Vercel.

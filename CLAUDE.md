@@ -1,6 +1,6 @@
-# Northvane website
+# Talos website
 
-**What the site sells.** Northvane is one growth partner with one promise: "We fill your calendar with qualified buyers".
+**What the site sells.** Talos is one growth partner with one promise: "We fill your calendar with qualified buyers".
 Outreach (`/growth`) leads, and Automation and Software support it. Every page has to make that order obvious, so keep new copy inside this frame.
 
 **Content.** All copy lives in `lib/i18n/en.ts` and `lib/i18n/ar.ts`, typed by `lib/i18n/types.ts`. Change both languages together.
